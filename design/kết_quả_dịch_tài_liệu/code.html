@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html class="dark" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kết quả Dịch Tài liệu - Chọn Model AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#137fec",
+              "background-light": "#f6f7f8",
+              "background-dark": "#101922",
+              "surface-dark": "#233648",
+              "surface-light": "#ffffff",
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>.no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+        body {
+          min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white h-screen flex flex-col overflow-hidden">
+<div class="flex items-center justify-between p-4 bg-background-light dark:bg-background-dark z-20">
+<button class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-black/5 dark:hover:bg-white/10 active:scale-95 transition-transform text-slate-900 dark:text-white">
+<span class="material-symbols-outlined text-2xl">arrow_back</span>
+</button>
+<div class="flex flex-col items-center">
+<h2 class="text-lg font-bold leading-tight tracking-tight">Kết quả Dịch</h2>
+<span class="text-xs font-normal text-slate-500 dark:text-slate-400">Hợp đồng Kinh doanh.pdf</span>
+</div>
+<button class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-black/5 dark:hover:bg-white/10 active:scale-95 transition-transform text-slate-900 dark:text-white">
+<span class="material-symbols-outlined text-2xl">share</span>
+</button>
+</div>
+<div class="px-4 pb-2 bg-background-light dark:bg-background-dark z-20">
+<div class="flex h-10 w-full items-center justify-center rounded-lg bg-slate-200 dark:bg-surface-dark p-1 gap-1">
+<label class="flex cursor-pointer h-full flex-1 items-center justify-center overflow-hidden rounded-md transition-all duration-200 has-[:checked]:bg-white dark:has-[:checked]:bg-background-dark has-[:checked]:shadow-sm has-[:checked]:text-primary text-slate-500 dark:text-[#92adc9] text-sm font-medium leading-normal relative group">
+<span class="relative z-10">Gốc</span>
+<input class="invisible w-0 absolute" name="view-mode" type="radio" value="Original"/>
+</label>
+<label class="flex cursor-pointer h-full flex-1 items-center justify-center overflow-hidden rounded-md transition-all duration-200 has-[:checked]:bg-white dark:has-[:checked]:bg-background-dark has-[:checked]:shadow-sm has-[:checked]:text-primary text-slate-500 dark:text-[#92adc9] text-sm font-medium leading-normal relative group">
+<span class="relative z-10">Đã dịch</span>
+<input checked="" class="invisible w-0 absolute" name="view-mode" type="radio" value="Translated"/>
+</label>
+<label class="flex cursor-pointer h-full w-10 items-center justify-center overflow-hidden rounded-md transition-all duration-200 has-[:checked]:bg-white dark:has-[:checked]:bg-background-dark has-[:checked]:shadow-sm has-[:checked]:text-primary text-slate-500 dark:text-[#92adc9] text-sm font-medium leading-normal relative group">
+<span class="material-symbols-outlined text-[18px]">splitscreen</span>
+<input class="invisible w-0 absolute" name="view-mode" type="radio" value="Split"/>
+</label>
+<label class="flex cursor-pointer h-full flex-1 items-center justify-center overflow-hidden rounded-md transition-all duration-200 hover:bg-white/50 dark:hover:bg-white/10 text-primary text-xs font-bold leading-normal relative group select-none" for="model-modal-toggle">
+<span class="material-symbols-outlined text-[16px] mr-1">smart_toy</span>
+<span class="relative z-10">AI Model</span>
+</label>
+</div>
+</div>
+<div class="flex-1 w-full relative overflow-hidden bg-slate-100 dark:bg-[#0b1219] flex flex-col">
+<div class="flex-1 w-full overflow-y-auto overflow-x-hidden p-4 md:p-6 flex flex-col items-center gap-4">
+<div class="relative w-full max-w-md shadow-lg rounded-sm overflow-hidden bg-white dark:bg-[#1e2732] group transition-transform duration-200 ease-out">
+<div class="absolute top-0 right-0 bg-primary text-white text-[10px] font-bold px-2 py-0.5 rounded-bl-lg z-10">VI</div>
+<div class="p-6 md:p-8 space-y-4 opacity-90">
+<div class="w-2/3 h-6 bg-slate-200 dark:bg-slate-700 rounded-sm mb-6"></div>
+<div class="space-y-2">
+<div class="w-full h-3 bg-slate-200 dark:bg-slate-600 rounded-sm"></div>
+<div class="w-full h-3 bg-slate-200 dark:bg-slate-600 rounded-sm"></div>
+<div class="w-3/4 h-3 bg-slate-200 dark:bg-slate-600 rounded-sm"></div>
+</div>
+<div class="flex gap-4 py-2">
+<div class="flex-1 h-24 bg-slate-100 dark:bg-slate-800 rounded-sm border border-slate-200 dark:border-slate-700 flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-300 dark:text-slate-600 text-3xl">image</span>
+</div>
+<div class="flex-1 space-y-2">
+<div class="w-full h-3 bg-slate-200 dark:bg-slate-600 rounded-sm"></div>
+<div class="w-full h-3 bg-slate-200 dark:bg-slate-600 rounded-sm"></div>
+<div class="w-1/2 h-3 bg-slate-200 dark:bg-slate-600 rounded-sm"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="w-full h-3 bg-slate-200 dark:bg-slate-600 rounded-sm"></div>
+<div class="w-full h-3 bg-slate-200 dark:bg-slate-600 rounded-sm"></div>
+<div class="w-full h-3 bg-slate-200 dark:bg-slate-600 rounded-sm"></div>
+<div class="w-5/6 h-3 bg-slate-200 dark:bg-slate-600 rounded-sm"></div>
+</div>
+<div class="relative -mx-2 px-2 py-2 bg-primary/10 rounded border-l-2 border-primary">
+<div class="w-full h-3 bg-primary/20 rounded-sm mb-2"></div>
+<div class="w-4/5 h-3 bg-primary/20 rounded-sm"></div>
+</div>
+</div>
+</div>
+<div class="relative w-full max-w-md shadow-md rounded-sm overflow-hidden bg-white dark:bg-[#1e2732] opacity-50">
+<div class="p-6 md:p-8 space-y-4">
+<div class="w-1/2 h-5 bg-slate-200 dark:bg-slate-700 rounded-sm mb-4"></div>
+<div class="w-full h-3 bg-slate-200 dark:bg-slate-600 rounded-sm"></div>
+<div class="w-3/4 h-3 bg-slate-200 dark:bg-slate-600 rounded-sm"></div>
+</div>
+</div>
+</div>
+<div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 z-10 pointer-events-none">
+<div class="bg-surface-dark/80 backdrop-blur-md text-white text-xs font-medium px-3 py-1.5 rounded-full shadow-lg border border-white/10">
+                Trang 1 / 5
+            </div>
+</div>
+</div>
+<div class="bg-background-light dark:bg-background-dark pt-2 pb-1 border-t border-slate-200 dark:border-slate-800">
+<div class="px-4 grid grid-cols-3 gap-2">
+<button class="flex flex-col items-center gap-1 py-2 group">
+<div class="p-2 rounded-full bg-slate-200 dark:bg-surface-dark group-hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-slate-700 dark:text-white text-[20px] group-hover:text-primary">content_copy</span>
+</div>
+<span class="text-xs font-medium text-slate-600 dark:text-slate-300">Sao chép</span>
+</button>
+<button class="flex flex-col items-center gap-1 py-2 group">
+<div class="p-2 rounded-full bg-slate-200 dark:bg-surface-dark group-hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-slate-700 dark:text-white text-[20px] group-hover:text-primary">edit</span>
+</div>
+<span class="text-xs font-medium text-slate-600 dark:text-slate-300">Chỉnh sửa</span>
+</button>
+<button class="flex flex-col items-center gap-1 py-2 group">
+<div class="p-2 rounded-full bg-slate-200 dark:bg-surface-dark group-hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-slate-700 dark:text-white text-[20px] group-hover:text-primary">download</span>
+</div>
+<span class="text-xs font-medium text-slate-600 dark:text-slate-300">Lưu về máy</span>
+</button>
+</div>
+</div>
+<div class="p-4 pt-2 bg-background-light dark:bg-background-dark pb-8">
+<button class="w-full flex items-center justify-center gap-2 h-12 rounded-xl bg-primary hover:bg-primary/90 active:bg-primary/95 text-white text-base font-bold shadow-lg shadow-primary/20 transition-all">
+<span class="material-symbols-outlined text-[20px]">picture_as_pdf</span>
+<span>Xuất file PDF</span>
+</button>
+</div>
+<input class="peer hidden" id="model-modal-toggle" type="checkbox"/>
+<div class="fixed inset-0 z-[100] flex items-end sm:items-center justify-center pointer-events-none invisible peer-checked:visible">
+<label class="absolute inset-0 bg-black/60 backdrop-blur-sm opacity-0 transition-opacity duration-300 peer-checked:opacity-100 cursor-pointer" for="model-modal-toggle"></label>
+<div class="relative w-full sm:w-[400px] bg-white dark:bg-surface-dark rounded-t-2xl sm:rounded-2xl shadow-2xl overflow-hidden transform translate-y-full transition-transform duration-300 ease-out peer-checked:translate-y-0 max-h-[85vh] flex flex-col pointer-events-auto">
+<div class="flex items-center justify-between p-5 border-b border-slate-100 dark:border-slate-700">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">Chọn Model AI</h3>
+<label class="p-2 -mr-2 rounded-full hover:bg-slate-100 dark:hover:bg-white/10 cursor-pointer text-slate-500 dark:text-slate-400" for="model-modal-toggle">
+<span class="material-symbols-outlined">close</span>
+</label>
+</div>
+<div class="p-4 space-y-3 overflow-y-auto">
+<label class="flex items-start gap-3 p-3 rounded-xl border-2 border-primary bg-primary/5 cursor-pointer relative group">
+<div class="mt-0.5">
+<input checked="" class="w-5 h-5 text-primary border-slate-300 focus:ring-primary" name="ai-model" type="radio" value="gpt4"/>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-2">
+<span class="font-bold text-slate-900 dark:text-white">GPT-4 Turbo</span>
+<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-primary text-white">PRO</span>
+</div>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Chất lượng dịch tốt nhất, hiểu ngữ cảnh phức tạp.</p>
+</div>
+</label>
+<label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-white/5 cursor-pointer relative group">
+<div class="mt-0.5">
+<input class="w-5 h-5 text-primary border-slate-300 focus:ring-primary" name="ai-model" type="radio" value="gpt5"/>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-2">
+<span class="font-bold text-slate-900 dark:text-white">GPT-5.2</span>
+<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-500 text-white">BETA</span>
+</div>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Thử nghiệm model mới nhất, tốc độ cực nhanh.</p>
+</div>
+</label>
+<label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-white/5 cursor-pointer relative group">
+<div class="mt-0.5">
+<input class="w-5 h-5 text-primary border-slate-300 focus:ring-primary" name="ai-model" type="radio" value="deepseek"/>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-2">
+<span class="font-bold text-slate-900 dark:text-white">DeepSeek</span>
+</div>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Tối ưu cho các tài liệu kỹ thuật và code.</p>
+</div>
+</label>
+<label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-white/5 cursor-pointer relative group">
+<div class="mt-0.5">
+<input class="w-5 h-5 text-primary border-slate-300 focus:ring-primary" name="ai-model" type="radio" value="simple"/>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-2">
+<span class="font-bold text-slate-900 dark:text-white">Simple</span>
+</div>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Dịch cơ bản, tiết kiệm token.</p>
+</div>
+</label>
+</div>
+<div class="p-4 border-t border-slate-100 dark:border-slate-700">
+<label class="flex items-center justify-center w-full py-3 bg-primary text-white text-base font-bold rounded-xl cursor-pointer hover:bg-primary/90 active:scale-[0.98] transition-all shadow-lg shadow-primary/20" for="model-modal-toggle">
+                    Áp dụng
+                </label>
+</div>
+</div>
+</div>
+
+</body></html>

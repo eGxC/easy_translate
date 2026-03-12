@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cấu hình Translator Keyboard</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                        "surface-dark": "#1C252E",
+                        "surface-highlight": "#2A3441",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "sans": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem", 
+                        "lg": "0.5rem", 
+                        "xl": "0.75rem", 
+                        "2xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for cleaner look */
+        ::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
+        }
+        
+        /* Toggle Switch Animation */
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #137fec;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #137fec;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen text-slate-900 dark:text-white font-display overflow-x-hidden antialiased selection:bg-primary/30">
+<div class="relative flex h-full w-full max-w-md mx-auto flex-col pb-10">
+<!-- Header -->
+<div class="sticky top-0 z-50 flex items-center bg-background-light dark:bg-background-dark/95 backdrop-blur-md p-4 border-b border-gray-200 dark:border-white/5">
+<button class="flex size-10 shrink-0 items-center justify-center rounded-full active:bg-gray-200 dark:active:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-[24px]">arrow_back</span>
+</button>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center pr-10">Translator Keyboard</h2>
+</div>
+<!-- Hero / Activation Card -->
+<div class="p-4 w-full">
+<div class="flex flex-col overflow-hidden rounded-2xl shadow-lg bg-white dark:bg-surface-dark border border-gray-100 dark:border-white/5">
+<div class="relative w-full h-40 bg-gray-200 dark:bg-gray-800">
+<div class="absolute inset-0 bg-cover bg-center opacity-80" data-alt="abstract digital keyboard interface blue gradient" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBVSnCUH9YMrR6TcNaSIkpj57Huqk3vWxdyArLyeATeC6quAfCMGY-6zgOygSJnjlil4mhB_Olx0mwbCWIbCMyKvAi1Ls80KyRDvUzYIsA6aVGEqHTe6A9xgGWpngPXFSta0FAN315vHcqCty1iSbVafpYAt7a968vBoCZoh3MfKknI4fhPjslyVNvMZiBPbyYCKmhKtsJusIyqVpOOb1imnxPFmVvRVtKO-48d23kiCZETqKSINl7hkhA5Djm9aj1zbRCQrIzmswc");'>
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-dark to-transparent"></div>
+<div class="absolute bottom-4 left-4 right-4 flex items-end justify-between">
+<div class="flex items-center gap-2 bg-black/40 backdrop-blur-sm px-3 py-1.5 rounded-lg border border-white/10">
+<span class="material-symbols-outlined text-yellow-400 text-[20px]">info</span>
+<span class="text-white text-sm font-medium">Chưa kích hoạt</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-3 p-5">
+<div>
+<h3 class="text-lg font-bold leading-tight mb-1">Kích hoạt Bàn phím</h3>
+<p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed">
+                            Bàn phím chưa được bật trong cài đặt hệ thống. Hãy cấp quyền truy cập đầy đủ để sử dụng tính năng dịch.
+                        </p>
+</div>
+<button class="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl h-11 bg-primary text-white text-sm font-semibold hover:bg-primary/90 transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined text-[20px]">settings_applications</span>
+<span>Đi tới Cài đặt</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Quick Instructions (Visual Guide) -->
+<div class="px-4 pb-2">
+<div class="flex items-center justify-between px-2 mb-2">
+<span class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">Hướng dẫn nhanh</span>
+</div>
+<div class="flex gap-2 overflow-x-auto pb-2 -mx-4 px-4 scrollbar-hide">
+<!-- Step 1 -->
+<div class="flex-none w-32 flex flex-col items-center gap-2 p-3 rounded-xl bg-white dark:bg-surface-dark border border-gray-100 dark:border-white/5 text-center">
+<div class="size-8 rounded-full bg-gray-100 dark:bg-surface-highlight flex items-center justify-center text-primary font-bold text-sm">1</div>
+<span class="text-[10px] leading-tight text-gray-500 dark:text-gray-400">Cài đặt chung</span>
+<span class="material-symbols-outlined text-gray-400 text-[20px]">settings</span>
+</div>
+<!-- Step 2 -->
+<div class="flex-none w-32 flex flex-col items-center gap-2 p-3 rounded-xl bg-white dark:bg-surface-dark border border-gray-100 dark:border-white/5 text-center">
+<div class="size-8 rounded-full bg-gray-100 dark:bg-surface-highlight flex items-center justify-center text-primary font-bold text-sm">2</div>
+<span class="text-[10px] leading-tight text-gray-500 dark:text-gray-400">Bàn phím</span>
+<span class="material-symbols-outlined text-gray-400 text-[20px]">keyboard</span>
+</div>
+<!-- Step 3 -->
+<div class="flex-none w-32 flex flex-col items-center gap-2 p-3 rounded-xl bg-white dark:bg-surface-dark border border-gray-100 dark:border-white/5 text-center">
+<div class="size-8 rounded-full bg-gray-100 dark:bg-surface-highlight flex items-center justify-center text-primary font-bold text-sm">3</div>
+<span class="text-[10px] leading-tight text-gray-500 dark:text-gray-400">EasyTranslate</span>
+<span class="material-symbols-outlined text-gray-400 text-[20px]">toggle_on</span>
+</div>
+</div>
+</div>
+<!-- Settings Group: Translation Behavior -->
+<div class="flex flex-col mt-2">
+<h3 class="text-gray-900 dark:text-white text-sm font-bold leading-tight px-6 pb-2 pt-4">Tùy chọn dịch</h3>
+<div class="mx-4 overflow-hidden rounded-xl bg-white dark:bg-surface-dark border border-gray-100 dark:border-white/5 shadow-sm">
+<!-- Item 1 -->
+<div class="flex items-center gap-4 px-4 h-14 justify-between border-b border-gray-100 dark:border-white/5">
+<div class="flex items-center gap-3 overflow-hidden">
+<div class="flex items-center justify-center size-8 rounded-full bg-blue-500/10 text-blue-500 shrink-0">
+<span class="material-symbols-outlined text-[20px]">translate</span>
+</div>
+<p class="text-gray-900 dark:text-gray-100 text-sm font-medium truncate">Dịch tự động khi gõ</p>
+</div>
+<div class="shrink-0">
+<label class="relative flex h-[28px] w-[48px] cursor-pointer items-center rounded-full border-none bg-gray-200 dark:bg-surface-highlight p-0.5 has-[:checked]:justify-end has-[:checked]:bg-primary transition-colors duration-200">
+<div class="h-[24px] w-[24px] rounded-full bg-white shadow-md transform transition-transform"></div>
+<input checked="" class="invisible absolute" type="checkbox"/>
+</label>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex items-center gap-4 px-4 h-14 justify-between border-b border-gray-100 dark:border-white/5">
+<div class="flex items-center gap-3 overflow-hidden">
+<div class="flex items-center justify-center size-8 rounded-full bg-purple-500/10 text-purple-500 shrink-0">
+<span class="material-symbols-outlined text-[20px]">subtitles</span>
+</div>
+<p class="text-gray-900 dark:text-gray-100 text-sm font-medium truncate">Hiển thị văn bản gốc</p>
+</div>
+<div class="shrink-0">
+<label class="relative flex h-[28px] w-[48px] cursor-pointer items-center rounded-full border-none bg-gray-200 dark:bg-surface-highlight p-0.5 has-[:checked]:justify-end has-[:checked]:bg-primary transition-colors duration-200">
+<div class="h-[24px] w-[24px] rounded-full bg-white shadow-md transform transition-transform"></div>
+<input class="invisible absolute" type="checkbox"/>
+</label>
+</div>
+</div>
+<!-- Item 3: Spell Check -->
+<div class="flex items-center gap-4 px-4 h-14 justify-between">
+<div class="flex items-center gap-3 overflow-hidden">
+<div class="flex items-center justify-center size-8 rounded-full bg-green-500/10 text-green-500 shrink-0">
+<span class="material-symbols-outlined text-[20px]">spellcheck</span>
+</div>
+<p class="text-gray-900 dark:text-gray-100 text-sm font-medium truncate">Sửa lỗi chính tả</p>
+</div>
+<div class="shrink-0">
+<label class="relative flex h-[28px] w-[48px] cursor-pointer items-center rounded-full border-none bg-gray-200 dark:bg-surface-highlight p-0.5 has-[:checked]:justify-end has-[:checked]:bg-primary transition-colors duration-200">
+<div class="h-[24px] w-[24px] rounded-full bg-white shadow-md transform transition-transform"></div>
+<input checked="" class="invisible absolute" type="checkbox"/>
+</label>
+</div>
+</div>
+</div>
+<p class="px-6 pt-2 text-xs text-gray-500 dark:text-gray-400">Văn bản sẽ được dịch ngay lập tức khi bạn nhấn phím Space hoặc Enter.</p>
+</div>
+<!-- Settings Group: Languages -->
+<div class="flex flex-col mt-4">
+<h3 class="text-gray-900 dark:text-white text-sm font-bold leading-tight px-6 pb-2 pt-4">Ngôn ngữ</h3>
+<div class="mx-4 overflow-hidden rounded-xl bg-white dark:bg-surface-dark border border-gray-100 dark:border-white/5 shadow-sm">
+<!-- Item 1: Default Language -->
+<button class="w-full flex items-center gap-4 px-4 h-14 justify-between border-b border-gray-100 dark:border-white/5 active:bg-gray-50 dark:active:bg-surface-highlight/50 transition-colors">
+<div class="flex items-center gap-3 overflow-hidden">
+<div class="flex items-center justify-center size-8 rounded-full bg-orange-500/10 text-orange-500 shrink-0">
+<span class="material-symbols-outlined text-[20px]">language</span>
+</div>
+<p class="text-gray-900 dark:text-gray-100 text-sm font-medium truncate">Ngôn ngữ đích mặc định</p>
+</div>
+<div class="flex items-center gap-1 text-gray-400">
+<span class="text-sm text-gray-500 dark:text-gray-400">Tiếng Anh</span>
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</div>
+</button>
+<!-- Item 2: Manage Languages -->
+<button class="w-full flex items-center gap-4 px-4 h-14 justify-between active:bg-gray-50 dark:active:bg-surface-highlight/50 transition-colors">
+<div class="flex items-center gap-3 overflow-hidden">
+<div class="flex items-center justify-center size-8 rounded-full bg-teal-500/10 text-teal-500 shrink-0">
+<span class="material-symbols-outlined text-[20px]">download_for_offline</span>
+</div>
+<p class="text-gray-900 dark:text-gray-100 text-sm font-medium truncate">Quản lý ngôn ngữ Offline</p>
+</div>
+<div class="flex items-center gap-1 text-gray-400">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</div>
+</button>
+</div>
+</div>
+<!-- Footer Info -->
+<div class="px-6 py-6 text-center">
+<p class="text-xs text-gray-400 dark:text-gray-500 leading-relaxed">
+                Việc cấp quyền truy cập đầy đủ (Full Access) cho phép bàn phím kết nối internet để dịch chính xác hơn và tải về các gói ngôn ngữ mới. Chúng tôi không thu thập thông tin cá nhân của bạn.
+            </p>
+<div class="mt-4 flex justify-center gap-4 text-xs text-primary font-medium">
+<a class="hover:underline" href="#">Chính sách bảo mật</a>
+<span class="text-gray-600">•</span>
+<a class="hover:underline" href="#">Hỗ trợ</a>
+</div>
+</div>
+</div>
+</body></html>

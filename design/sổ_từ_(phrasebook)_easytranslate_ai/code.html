@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sổ từ - EasyTranslate AI</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                        "surface-dark": "#1e2936", // Slightly lighter for cards
+                        "surface-light": "#ffffff",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        /* Hide scrollbar for IE, Edge and Firefox */
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display overflow-hidden">
+<!-- App Container -->
+<div class="relative flex h-screen w-full flex-col max-w-md mx-auto overflow-hidden bg-background-light dark:bg-background-dark shadow-2xl">
+<!-- Header -->
+<header class="flex items-center px-4 pt-6 pb-2 justify-between z-10 shrink-0">
+<button class="flex size-10 items-center justify-center rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors text-slate-900 dark:text-white">
+<span class="material-symbols-outlined text-[24px]">arrow_back_ios_new</span>
+</button>
+<h1 class="text-lg font-bold leading-tight tracking-tight flex-1 text-center pr-10">Sổ từ</h1>
+<!-- Placeholder for spacing or right action if needed -->
+</header>
+<!-- Search Bar -->
+<div class="px-4 py-2 shrink-0">
+<div class="flex w-full items-center rounded-xl bg-white dark:bg-surface-dark h-12 shadow-sm border border-slate-200 dark:border-slate-700/50">
+<div class="flex items-center justify-center pl-4 text-slate-400">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="flex w-full bg-transparent border-none focus:ring-0 text-base font-normal text-slate-900 dark:text-white placeholder:text-slate-400 px-3 h-full rounded-xl" placeholder="Tìm kiếm cụm từ đã lưu..." value=""/>
+<button class="pr-4 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">tune</span>
+</button>
+</div>
+</div>
+<!-- Filter Chips -->
+<div class="shrink-0 w-full py-2">
+<div class="flex gap-3 px-4 overflow-x-auto no-scrollbar pb-2">
+<!-- Active Chip -->
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary pl-3 pr-4 shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-white text-[18px]">view_cozy</span>
+<span class="text-white text-sm font-medium">Tất cả</span>
+</button>
+<!-- Inactive Chips -->
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-surface-dark border border-slate-200 dark:border-slate-700/50 pl-3 pr-4 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined text-rose-500 text-[18px]">favorite</span>
+<span class="text-slate-700 dark:text-slate-200 text-sm font-medium">Yêu thích</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-surface-dark border border-slate-200 dark:border-slate-700/50 pl-3 pr-4 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined text-amber-500 text-[18px]">flight</span>
+<span class="text-slate-700 dark:text-slate-200 text-sm font-medium">Du lịch</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-surface-dark border border-slate-200 dark:border-slate-700/50 pl-3 pr-4 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined text-emerald-500 text-[18px]">work</span>
+<span class="text-slate-700 dark:text-slate-200 text-sm font-medium">Công việc</span>
+</button>
+</div>
+</div>
+<!-- List Content -->
+<div class="flex-1 overflow-y-auto px-4 pb-24 space-y-3 no-scrollbar mt-1">
+<!-- Date Separator -->
+<div class="py-2">
+<p class="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">Hôm nay</p>
+</div>
+<!-- List Item 1 -->
+<div class="group relative flex items-center justify-between p-4 rounded-xl bg-white dark:bg-surface-dark shadow-sm border border-slate-100 dark:border-slate-800 active:scale-[0.99] transition-transform duration-100">
+<div class="flex items-start gap-3 flex-1 min-w-0">
+<div class="flex items-center justify-center rounded-full bg-amber-500/10 dark:bg-amber-500/20 shrink-0 size-10 mt-1">
+<span class="material-symbols-outlined text-amber-600 dark:text-amber-400 text-[20px]">flight</span>
+</div>
+<div class="flex flex-col gap-0.5 min-w-0">
+<p class="text-slate-900 dark:text-white text-base font-semibold line-clamp-2 leading-tight">Where is the nearest subway station?</p>
+<p class="text-primary text-sm font-medium line-clamp-2 leading-snug">Ga tàu điện ngầm gần nhất ở đâu?</p>
+</div>
+</div>
+<button class="shrink-0 size-10 flex items-center justify-center rounded-full hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-400 hover:text-primary transition-colors ml-2">
+<span class="material-symbols-outlined text-[24px]">volume_up</span>
+</button>
+</div>
+<!-- List Item 2 -->
+<div class="group relative flex items-center justify-between p-4 rounded-xl bg-white dark:bg-surface-dark shadow-sm border border-slate-100 dark:border-slate-800 active:scale-[0.99] transition-transform duration-100">
+<div class="flex items-start gap-3 flex-1 min-w-0">
+<div class="flex items-center justify-center rounded-full bg-rose-500/10 dark:bg-rose-500/20 shrink-0 size-10 mt-1">
+<span class="material-symbols-outlined text-rose-600 dark:text-rose-400 text-[20px]">favorite</span>
+</div>
+<div class="flex flex-col gap-0.5 min-w-0">
+<p class="text-slate-900 dark:text-white text-base font-semibold line-clamp-2 leading-tight">Thank you very much for your help</p>
+<p class="text-primary text-sm font-medium line-clamp-2 leading-snug">Cảm ơn bạn rất nhiều vì đã giúp đỡ</p>
+</div>
+</div>
+<button class="shrink-0 size-10 flex items-center justify-center rounded-full hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-400 hover:text-primary transition-colors ml-2">
+<span class="material-symbols-outlined text-[24px]">volume_up</span>
+</button>
+</div>
+<!-- Date Separator -->
+<div class="py-2 pt-4">
+<p class="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">Hôm qua</p>
+</div>
+<!-- List Item 3 -->
+<div class="group relative flex items-center justify-between p-4 rounded-xl bg-white dark:bg-surface-dark shadow-sm border border-slate-100 dark:border-slate-800 active:scale-[0.99] transition-transform duration-100">
+<div class="flex items-start gap-3 flex-1 min-w-0">
+<div class="flex items-center justify-center rounded-full bg-emerald-500/10 dark:bg-emerald-500/20 shrink-0 size-10 mt-1">
+<span class="material-symbols-outlined text-emerald-600 dark:text-emerald-400 text-[20px]">restaurant</span>
+</div>
+<div class="flex flex-col gap-0.5 min-w-0">
+<p class="text-slate-900 dark:text-white text-base font-semibold line-clamp-2 leading-tight">Can I have the bill, please?</p>
+<p class="text-primary text-sm font-medium line-clamp-2 leading-snug">Cho tôi xin hóa đơn được không?</p>
+</div>
+</div>
+<button class="shrink-0 size-10 flex items-center justify-center rounded-full hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-400 hover:text-primary transition-colors ml-2">
+<span class="material-symbols-outlined text-[24px]">volume_up</span>
+</button>
+</div>
+<!-- List Item 4 -->
+<div class="group relative flex items-center justify-between p-4 rounded-xl bg-white dark:bg-surface-dark shadow-sm border border-slate-100 dark:border-slate-800 active:scale-[0.99] transition-transform duration-100">
+<div class="flex items-start gap-3 flex-1 min-w-0">
+<div class="flex items-center justify-center rounded-full bg-blue-500/10 dark:bg-blue-500/20 shrink-0 size-10 mt-1">
+<span class="material-symbols-outlined text-blue-600 dark:text-blue-400 text-[20px]">chat</span>
+</div>
+<div class="flex flex-col gap-0.5 min-w-0">
+<p class="text-slate-900 dark:text-white text-base font-semibold line-clamp-2 leading-tight">I don't understand</p>
+<p class="text-primary text-sm font-medium line-clamp-2 leading-snug">Tôi không hiểu</p>
+</div>
+</div>
+<button class="shrink-0 size-10 flex items-center justify-center rounded-full hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-400 hover:text-primary transition-colors ml-2">
+<span class="material-symbols-outlined text-[24px]">volume_up</span>
+</button>
+</div>
+<!-- List Item 5 -->
+<div class="group relative flex items-center justify-between p-4 rounded-xl bg-white dark:bg-surface-dark shadow-sm border border-slate-100 dark:border-slate-800 active:scale-[0.99] transition-transform duration-100">
+<div class="flex items-start gap-3 flex-1 min-w-0">
+<div class="flex items-center justify-center rounded-full bg-purple-500/10 dark:bg-purple-500/20 shrink-0 size-10 mt-1">
+<span class="material-symbols-outlined text-purple-600 dark:text-purple-400 text-[20px]">shopping_bag</span>
+</div>
+<div class="flex flex-col gap-0.5 min-w-0">
+<p class="text-slate-900 dark:text-white text-base font-semibold line-clamp-2 leading-tight">How much is this?</p>
+<p class="text-primary text-sm font-medium line-clamp-2 leading-snug">Cái này bao nhiêu tiền?</p>
+</div>
+</div>
+<button class="shrink-0 size-10 flex items-center justify-center rounded-full hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-400 hover:text-primary transition-colors ml-2">
+<span class="material-symbols-outlined text-[24px]">volume_up</span>
+</button>
+</div>
+</div>
+<!-- Floating Action Button -->
+<div class="absolute bottom-24 right-5 z-20">
+<button class="flex items-center justify-center size-14 rounded-full bg-primary text-white shadow-xl shadow-primary/40 hover:brightness-110 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[32px]">add</span>
+</button>
+</div>
+<!-- Bottom Navigation -->
+<nav class="shrink-0 bg-white dark:bg-[#111a22] border-t border-slate-200 dark:border-slate-800/60 pb-5 pt-3 px-6 z-30">
+<ul class="flex justify-between items-center">
+<li>
+<a class="flex flex-col items-center gap-1 text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">translate</span>
+<span class="text-[10px] font-medium">Dịch</span>
+</a>
+</li>
+<li>
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined fill-current">book</span>
+<span class="text-[10px] font-medium">Sổ từ</span>
+</a>
+</li>
+<li>
+<a class="flex flex-col items-center gap-1 text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="text-[10px] font-medium">Lịch sử</span>
+</a>
+</li>
+<li>
+<a class="flex flex-col items-center gap-1 text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-medium">Cài đặt</span>
+</a>
+</li>
+</ul>
+</nav>
+</div>
+</body></html>

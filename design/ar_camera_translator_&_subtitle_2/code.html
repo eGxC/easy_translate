@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AR Camera Translator &amp; Subtitle - Chế độ Tài liệu</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#137fec",
+              "background-light": "#f6f7f8",
+              "background-dark": "#101922",
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+            animation: {
+                'scan': 'scan 3s ease-in-out infinite',
+            },
+            keyframes: {
+                scan: {
+                    '0%, 100%': { transform: 'translateY(0)' },
+                    '50%': { transform: 'translateY(100%)' }, // Simulating scan moving down
+                }
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }.no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-dark text-white font-display antialiased overflow-hidden selection:bg-primary selection:text-white">
+<div class="relative h-screen w-full flex flex-col">
+<div class="absolute inset-0 z-0 bg-cover bg-center" data-alt="Close up of an Asian street food menu with vietnamese text" style="background-image: linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.4) 20%, rgba(0,0,0,0.4) 60%, rgba(0,0,0,0.9) 100%), url('https://lh3.googleusercontent.com/aida-public/AB6AXuBr-phGhkFcTwGeagH66DcLA6puGG02X6iiUa32lFKhKQJrckhZo8-TXd8IiHE9ccPpdYzvtngOYO-bYrbrgcIGydLzv_NVIeubq5w7AShQWyiN9vy5FCqL2EGomDkZJWm6D9fMBP4uUnGx10a9SSpyLhsU_ZR91gFQuirRyhAYIohuBElgH3peHTKpzZGQADr7eO1xhi6whWHRmkX6qpcFwC-k-ubekHaHMBqCyhorZqVh0qNzKANtSw9UPrxOqIULMlY1CHRkGRc');">
+</div>
+<div class="absolute inset-0 z-10 pointer-events-none flex flex-col items-center justify-center pb-24">
+<div class="relative w-[75%] aspect-[3/4] border border-white/20 rounded-lg">
+<div class="absolute -top-[2px] -left-[2px] w-8 h-8 border-t-[4px] border-l-[4px] border-primary rounded-tl-lg"></div>
+<div class="absolute -top-[2px] -right-[2px] w-8 h-8 border-t-[4px] border-r-[4px] border-primary rounded-tr-lg"></div>
+<div class="absolute -bottom-[2px] -left-[2px] w-8 h-8 border-b-[4px] border-l-[4px] border-primary rounded-bl-lg"></div>
+<div class="absolute -bottom-[2px] -right-[2px] w-8 h-8 border-b-[4px] border-r-[4px] border-primary rounded-br-lg"></div>
+<div class="absolute inset-0 bg-primary/5"></div>
+<div class="absolute inset-0 flex flex-col justify-between p-4 opacity-50">
+<div class="w-full h-px bg-white/30"></div>
+<div class="w-full h-px bg-white/30"></div>
+</div>
+</div>
+<div class="mt-6 bg-black/60 backdrop-blur-md px-4 py-2 rounded-full border border-white/10 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">crop_free</span>
+<p class="text-sm font-medium text-white/90">Position document in frame</p>
+</div>
+</div>
+<div class="relative z-20 pt-14 pb-4 px-5 flex items-center justify-between bg-gradient-to-b from-black/80 to-transparent">
+<button class="size-10 flex items-center justify-center rounded-full bg-black/20 backdrop-blur-md text-white hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+<div class="flex items-center gap-2 bg-black/30 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/5">
+<div class="size-2 rounded-full bg-blue-500 animate-pulse"></div>
+<span class="text-sm font-medium tracking-wide">Doc Scan</span>
+</div>
+<div class="flex items-center gap-3">
+<button class="size-10 flex items-center justify-center rounded-full bg-black/20 backdrop-blur-md text-white hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined">flash_off</span>
+</button>
+<button class="size-10 flex items-center justify-center rounded-full bg-black/20 backdrop-blur-md text-white hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+</div>
+<div class="flex-1"></div>
+<div class="relative z-20 flex flex-col items-center bg-gradient-to-t from-black via-black/95 to-transparent pt-10 pb-8 px-4">
+<div class="mb-4">
+<button class="group flex items-center gap-3 h-10 px-4 rounded-full bg-[#233648] hover:bg-[#2c4359] border border-white/10 shadow-lg transition-all active:scale-95">
+<span class="text-sm font-medium text-blue-200">Vietnamese</span>
+<span class="material-symbols-outlined text-white/50 text-base">arrow_forward</span>
+<span class="text-sm font-bold text-white">English</span>
+<span class="w-px h-4 bg-white/20 mx-1"></span>
+<span class="material-symbols-outlined text-white group-hover:rotate-180 transition-transform duration-300">keyboard_arrow_down</span>
+</button>
+</div>
+<div class="mb-6 w-full max-w-sm overflow-x-auto no-scrollbar">
+<div class="flex items-center justify-between px-2 gap-4">
+<button class="flex flex-col items-center gap-1 group opacity-60 hover:opacity-100 transition-opacity">
+<span class="text-sm font-semibold tracking-wide text-white">Text</span>
+</button>
+<button class="flex flex-col items-center gap-1 group opacity-60 hover:opacity-100 transition-opacity">
+<span class="text-sm font-semibold tracking-wide text-white">Object</span>
+</button>
+<button class="flex flex-col items-center gap-1 group opacity-60 hover:opacity-100 transition-opacity">
+<span class="text-sm font-semibold tracking-wide text-white">Live Subtitle</span>
+</button>
+<button class="flex flex-col items-center gap-1 group">
+<span class="text-sm font-bold tracking-wide text-primary shadow-primary drop-shadow-[0_0_8px_rgba(19,127,236,0.5)]">Document</span>
+<div class="h-1 w-1 rounded-full bg-primary mt-1"></div>
+</button>
+</div>
+</div>
+<div class="flex items-center justify-between w-full max-w-xs px-2">
+<div class="flex flex-col items-center gap-1">
+<button class="size-12 rounded-full bg-gray-800/80 border border-white/10 flex items-center justify-center hover:bg-gray-700 transition-colors group">
+<span class="material-symbols-outlined text-blue-200 group-hover:text-white transition-colors">folder_open</span>
+</button>
+<span class="text-[10px] text-white/60 font-medium">Import</span>
+</div>
+<button class="relative size-20 rounded-full flex items-center justify-center transition-transform active:scale-95 group">
+<div class="absolute inset-0 rounded-full border-[4px] border-white group-hover:border-primary transition-colors duration-300"></div>
+<div class="size-16 rounded-full bg-white group-hover:bg-primary transition-colors duration-300 shadow-[0_0_15px_rgba(255,255,255,0.3)] flex items-center justify-center">
+<span class="material-symbols-outlined text-black group-hover:text-white text-3xl transition-colors">document_scanner</span>
+</div>
+</button>
+<div class="flex flex-col items-center gap-1">
+<button class="relative size-12 rounded-full bg-gray-800/80 border border-white/10 flex items-center justify-center hover:bg-gray-700 transition-colors group">
+<span class="material-symbols-outlined text-white/80">layers</span>
+<div class="absolute -top-1 -right-1 size-5 bg-primary text-white text-[10px] font-bold flex items-center justify-center rounded-full border border-[#101922]">0</div>
+</button>
+<span class="text-[10px] text-white/60 font-medium">Scan (0)</span>
+</div>
+</div>
+<div class="mt-6 w-full max-w-xs">
+<button class="w-full py-3 rounded-xl bg-gray-800 text-gray-400 font-semibold text-sm border border-white/5 flex items-center justify-center gap-2 cursor-not-allowed">
+<span>Translate Document</span>
+<span class="material-symbols-outlined text-sm">arrow_right_alt</span>
+</button>
+</div>
+</div>
+</div>
+
+</body></html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AR Camera Translator &amp; Subtitle</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#137fec",
+              "background-light": "#f6f7f8",
+              "background-dark": "#101922",
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Hide scrollbar for mode switcher */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-dark text-white font-display antialiased overflow-hidden selection:bg-primary selection:text-white">
+<div class="relative h-screen w-full flex flex-col">
+<!-- 1. Viewfinder Background (Simulated Camera Feed) -->
+<!-- The background image simulates a camera pointed at a Vietnamese menu -->
+<div class="absolute inset-0 z-0 bg-cover bg-center" data-alt="Close up of an Asian street food menu with vietnamese text" style="background-image: linear-gradient(180deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0) 20%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.8) 100%), url('https://lh3.googleusercontent.com/aida-public/AB6AXuBr-phGhkFcTwGeagH66DcLA6puGG02X6iiUa32lFKhKQJrckhZo8-TXd8IiHE9ccPpdYzvtngOYO-bYrbrgcIGydLzv_NVIeubq5w7AShQWyiN9vy5FCqL2EGomDkZJWm6D9fMBP4uUnGx10a9SSpyLhsU_ZR91gFQuirRyhAYIohuBElgH3peHTKpzZGQADr7eO1xhi6whWHRmkX6qpcFwC-k-ubekHaHMBqCyhorZqVh0qNzKANtSw9UPrxOqIULMlY1CHRkGRc');">
+</div>
+<!-- 2. AR Overlays (Simulated Tracking) -->
+<!-- This represents the AR layer detecting text and showing translation subtitles -->
+<div class="absolute inset-0 z-10 pointer-events-none">
+<!-- Detected Text Highlight Box -->
+<div class="absolute top-[35%] left-6 w-[220px] h-[50px] border border-primary/50 bg-primary/10 rounded animate-pulse"></div>
+<!-- Translation Subtitle Bubble -->
+<div class="absolute top-[43%] left-6 max-w-[280px] bg-black/60 backdrop-blur-md rounded-lg shadow-xl border border-white/10 p-3 transform transition-all duration-300">
+<div class="flex items-start gap-3">
+<div class="flex-1">
+<p class="text-xs text-gray-300 mb-0.5 opacity-80 uppercase tracking-wider font-semibold">Detected: Phở Bò</p>
+<h3 class="text-xl font-bold text-white leading-tight">Beef Noodle Soup</h3>
+<p class="text-sm text-gray-200 mt-1">Traditional Vietnamese soup consisting of broth, rice noodles, and herbs.</p>
+</div>
+<div class="bg-primary/20 p-1.5 rounded-full text-primary">
+<span class="material-symbols-outlined text-lg">translate</span>
+</div>
+</div>
+</div>
+<!-- Another small detected element in background -->
+<div class="absolute top-[28%] right-12 w-[100px] h-[30px] border border-white/30 rounded opacity-60"></div>
+</div>
+<!-- 3. Top Navigation Bar -->
+<div class="relative z-20 pt-14 pb-4 px-5 flex items-center justify-between bg-gradient-to-b from-black/80 to-transparent">
+<!-- Close Button -->
+<button class="size-10 flex items-center justify-center rounded-full bg-black/20 backdrop-blur-md text-white hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+<!-- Status Indicator -->
+<div class="flex items-center gap-2 bg-black/30 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/5">
+<div class="size-2 rounded-full bg-green-500 animate-pulse"></div>
+<span class="text-sm font-medium tracking-wide">Live AR</span>
+</div>
+<!-- Utility Controls -->
+<div class="flex items-center gap-3">
+<button class="size-10 flex items-center justify-center rounded-full bg-black/20 backdrop-blur-md text-white hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined fill">flash_on</span>
+</button>
+<button class="size-10 flex items-center justify-center rounded-full bg-black/20 backdrop-blur-md text-white hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+</div>
+<!-- Spacer to push content to edges -->
+<div class="flex-1"></div>
+<!-- 4. Bottom Controls Section -->
+<div class="relative z-20 flex flex-col items-center bg-gradient-to-t from-black via-black/90 to-transparent pt-16 pb-8 px-4">
+<!-- Language Selector (Pill Style) -->
+<div class="mb-6">
+<button class="group flex items-center gap-3 h-10 px-4 rounded-full bg-[#233648] hover:bg-[#2c4359] border border-white/10 shadow-lg transition-all active:scale-95">
+<span class="text-sm font-medium text-blue-200">Auto-Detect</span>
+<span class="material-symbols-outlined text-white/50 text-base">arrow_forward</span>
+<span class="text-sm font-bold text-white">Vietnamese</span>
+<span class="w-px h-4 bg-white/20 mx-1"></span>
+<span class="material-symbols-outlined text-white group-hover:rotate-180 transition-transform duration-300">keyboard_arrow_down</span>
+</button>
+</div>
+<!-- Mode Switcher (Segmented Control Style) -->
+<div class="mb-8 w-full max-w-sm overflow-x-auto no-scrollbar">
+<div class="flex items-center justify-between px-2 gap-4">
+<button class="flex flex-col items-center gap-1 group opacity-60 hover:opacity-100 transition-opacity">
+<span class="text-sm font-semibold tracking-wide text-white">Text</span>
+</button>
+<button class="flex flex-col items-center gap-1 group opacity-60 hover:opacity-100 transition-opacity">
+<span class="text-sm font-semibold tracking-wide text-white">Object</span>
+</button>
+<button class="flex flex-col items-center gap-1 group">
+<span class="text-sm font-bold tracking-wide text-primary shadow-primary drop-shadow-[0_0_8px_rgba(19,127,236,0.5)]">Live Subtitle</span>
+<div class="h-1 w-1 rounded-full bg-primary mt-1"></div>
+</button>
+<button class="flex flex-col items-center gap-1 group opacity-60 hover:opacity-100 transition-opacity">
+<span class="text-sm font-semibold tracking-wide text-white">Document</span>
+</button>
+</div>
+</div>
+<!-- Camera Controls (Shutter & Gallery) -->
+<div class="flex items-center justify-between w-full max-w-sm px-4">
+<!-- Gallery Preview -->
+<button class="size-12 rounded-xl bg-gray-800 border border-white/10 overflow-hidden relative group">
+<img alt="Gallery thumbnail showing food" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity" data-alt="Last taken photo thumbnail" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAc1MOIkGj83wGBPyhWZ5OG8cqg4L8P9Hqk03GTZQF-7DtPp8GlyI3rN56mSM_OTBQyWMtkGnyo-5pnZgu86s7DRprZ-_ImKWiO-ZICA37yB-KpUAOt6H1QhpNKrOOJ-TZVEBc2ZI-a5OGxyAWXwP7EWv8YknO-e5Bjk1Pefm0conjFgs9JWLELM2_gUq7zSdZf3WmWaozOUOVdH1vSWWyo1-EJYfRKjEfdvcAAR170XxwrRGR1VzAXQbbKdtjRMDm0WfrWQc-0Lp4"/>
+</button>
+<!-- Shutter Button -->
+<button class="relative size-20 rounded-full flex items-center justify-center transition-transform active:scale-95 group">
+<!-- Outer Ring -->
+<div class="absolute inset-0 rounded-full border-[4px] border-white group-hover:border-primary transition-colors duration-300"></div>
+<!-- Inner Circle -->
+<div class="size-16 rounded-full bg-white group-hover:bg-primary transition-colors duration-300 shadow-[0_0_15px_rgba(255,255,255,0.3)]"></div>
+<!-- Icon inside shutter (optional) -->
+<span class="material-symbols-outlined text-black/50 group-hover:text-white/90 absolute z-10 text-3xl">center_focus_weak</span>
+</button>
+<!-- Reverse/Flip Camera -->
+<button class="size-12 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center text-white hover:bg-white/20 transition-colors">
+<span class="material-symbols-outlined text-2xl">cameraswitch</span>
+</button>
+</div>
+</div>
+</div>
+</body></html>

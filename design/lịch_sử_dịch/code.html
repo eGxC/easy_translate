@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Lịch sử Dịch - EasyTranslate AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                        "surface-dark": "#1e2933",
+                        "input-dark": "#233648",
+                        "text-secondary": "#92adc9",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar hiding for clean UI */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white overflow-hidden">
+<div class="relative flex h-full min-h-screen w-full flex-col overflow-y-auto pb-20">
+<!-- Top App Bar -->
+<div class="sticky top-0 z-20 flex flex-col gap-2 bg-background-light dark:bg-background-dark p-4 pb-2 border-b border-[#233648] dark:border-opacity-30">
+<div class="flex items-center h-12 justify-between">
+<button class="text-white flex size-12 shrink-0 items-center justify-start hover:text-primary transition-colors">
+<span class="material-symbols-outlined" style="font-size: 28px;">arrow_back_ios_new</span>
+</button>
+<div class="flex w-16 items-center justify-end">
+<button class="text-primary text-base font-bold leading-normal tracking-[0.015em] shrink-0 hover:opacity-80">Sửa</button>
+</div>
+</div>
+<h1 class="text-black dark:text-white tracking-tight text-[32px] font-bold leading-tight">Lịch sử</h1>
+</div>
+<!-- Search Bar -->
+<div class="px-4 py-3 sticky top-[120px] z-10 bg-background-light dark:bg-background-dark">
+<label class="flex flex-col min-w-40 h-11 w-full">
+<div class="flex w-full flex-1 items-stretch rounded-xl h-full shadow-sm">
+<div class="text-text-secondary flex border-none bg-white dark:bg-input-dark items-center justify-center pl-4 rounded-l-xl border-r-0">
+<span class="material-symbols-outlined" style="font-size: 22px;">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-black dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border-none bg-white dark:bg-input-dark focus:border-none h-full placeholder:text-text-secondary px-4 rounded-l-none border-l-0 pl-2 text-base font-normal leading-normal" placeholder="Tìm kiếm bản dịch..." value=""/>
+</div>
+</label>
+</div>
+<!-- Filter Chips -->
+<div class="flex gap-3 px-4 py-2 overflow-x-auto no-scrollbar w-full">
+<!-- Active Chip -->
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary pl-3 pr-4 shadow-lg shadow-primary/20 transition-transform active:scale-95">
+<span class="material-symbols-outlined text-white" style="font-size: 18px;">check</span>
+<p class="text-white text-sm font-semibold leading-normal">Tất cả</p>
+</button>
+<!-- Inactive Chips -->
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-input-dark pl-3 pr-4 border border-transparent hover:border-primary/30 transition-colors">
+<span class="material-symbols-outlined text-black dark:text-white" style="font-size: 18px;">text_fields</span>
+<p class="text-black dark:text-white text-sm font-medium leading-normal">Văn bản</p>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-input-dark pl-3 pr-4 border border-transparent hover:border-primary/30 transition-colors">
+<span class="material-symbols-outlined text-black dark:text-white" style="font-size: 18px;">mic</span>
+<p class="text-black dark:text-white text-sm font-medium leading-normal">Giọng nói</p>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-input-dark pl-3 pr-4 border border-transparent hover:border-primary/30 transition-colors">
+<span class="material-symbols-outlined text-black dark:text-white" style="font-size: 18px;">photo_camera</span>
+<p class="text-black dark:text-white text-sm font-medium leading-normal">Camera</p>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-input-dark pl-3 pr-4 border border-transparent hover:border-primary/30 transition-colors">
+<span class="material-symbols-outlined text-black dark:text-white" style="font-size: 18px;">forum</span>
+<p class="text-black dark:text-white text-sm font-medium leading-normal">Hội thoại</p>
+</button>
+</div>
+<!-- History List Content -->
+<div class="flex flex-col pb-4">
+<!-- Section: Today -->
+<h3 class="text-text-secondary text-sm font-bold uppercase tracking-wider px-4 pb-2 pt-6">Hôm nay</h3>
+<!-- Item 1: Camera Translation -->
+<div class="flex items-center gap-4 px-4 min-h-[80px] py-3 justify-between hover:bg-white/5 active:bg-white/10 transition-colors cursor-pointer group">
+<div class="flex items-center gap-4 overflow-hidden">
+<div class="text-primary flex items-center justify-center rounded-2xl bg-primary/15 shrink-0 size-12 group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined" style="font-size: 24px;">photo_camera</span>
+</div>
+<div class="flex flex-col justify-center gap-1 overflow-hidden">
+<div class="flex items-center gap-2">
+<p class="text-black dark:text-white text-base font-semibold leading-tight truncate">English <span class="text-text-secondary font-normal mx-1">→</span> Vietnamese</p>
+</div>
+<p class="text-text-secondary text-sm font-normal leading-normal truncate">Exit sign keep clear → Biển báo thoát hiểm...</p>
+</div>
+</div>
+<button class="shrink-0 size-10 flex items-center justify-center rounded-full hover:bg-white/10 active:scale-90 transition-all text-text-secondary hover:text-yellow-400">
+<span class="material-symbols-outlined" style="font-size: 24px;">star</span>
+</button>
+</div>
+<!-- Item 2: Voice Translation -->
+<div class="flex items-center gap-4 px-4 min-h-[80px] py-3 justify-between hover:bg-white/5 active:bg-white/10 transition-colors cursor-pointer group">
+<div class="flex items-center gap-4 overflow-hidden">
+<div class="text-primary flex items-center justify-center rounded-2xl bg-primary/15 shrink-0 size-12 group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined" style="font-size: 24px;">mic</span>
+</div>
+<div class="flex flex-col justify-center gap-1 overflow-hidden">
+<div class="flex items-center gap-2">
+<p class="text-black dark:text-white text-base font-semibold leading-tight truncate">Korean <span class="text-text-secondary font-normal mx-1">→</span> Vietnamese</p>
+</div>
+<p class="text-text-secondary text-sm font-normal leading-normal truncate">Annyeonghaseyo... → Xin chào, bạn khỏe...</p>
+</div>
+</div>
+<button class="shrink-0 size-10 flex items-center justify-center rounded-full hover:bg-white/10 active:scale-90 transition-all text-yellow-400">
+<span class="material-symbols-outlined filled" style="font-size: 24px;">star</span>
+</button>
+</div>
+<!-- Item 3: Conversation -->
+<div class="flex items-center gap-4 px-4 min-h-[80px] py-3 justify-between hover:bg-white/5 active:bg-white/10 transition-colors cursor-pointer group">
+<div class="flex items-center gap-4 overflow-hidden">
+<div class="text-primary flex items-center justify-center rounded-2xl bg-primary/15 shrink-0 size-12 group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined" style="font-size: 24px;">forum</span>
+</div>
+<div class="flex flex-col justify-center gap-1 overflow-hidden">
+<div class="flex items-center gap-2">
+<p class="text-black dark:text-white text-base font-semibold leading-tight truncate">Japanese <span class="text-text-secondary font-normal mx-1">↔</span> English</p>
+</div>
+<p class="text-text-secondary text-sm font-normal leading-normal truncate">Meeting transcript - 14:02 PM</p>
+</div>
+</div>
+<button class="shrink-0 size-10 flex items-center justify-center rounded-full hover:bg-white/10 active:scale-90 transition-all text-text-secondary hover:text-yellow-400">
+<span class="material-symbols-outlined" style="font-size: 24px;">star</span>
+</button>
+</div>
+<!-- Section: Yesterday -->
+<h3 class="text-text-secondary text-sm font-bold uppercase tracking-wider px-4 pb-2 pt-6">Hôm qua</h3>
+<!-- Item 4: Text Translation -->
+<div class="flex items-center gap-4 px-4 min-h-[80px] py-3 justify-between hover:bg-white/5 active:bg-white/10 transition-colors cursor-pointer group">
+<div class="flex items-center gap-4 overflow-hidden">
+<div class="text-primary flex items-center justify-center rounded-2xl bg-primary/15 shrink-0 size-12 group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined" style="font-size: 24px;">text_fields</span>
+</div>
+<div class="flex flex-col justify-center gap-1 overflow-hidden">
+<div class="flex items-center gap-2">
+<p class="text-black dark:text-white text-base font-semibold leading-tight truncate">Vietnamese <span class="text-text-secondary font-normal mx-1">→</span> English</p>
+</div>
+<p class="text-text-secondary text-sm font-normal leading-normal truncate">Bánh mì kẹp thịt nướng... → Grilled pork banh mi...</p>
+</div>
+</div>
+<button class="shrink-0 size-10 flex items-center justify-center rounded-full hover:bg-white/10 active:scale-90 transition-all text-text-secondary hover:text-yellow-400">
+<span class="material-symbols-outlined" style="font-size: 24px;">star</span>
+</button>
+</div>
+<!-- Item 5: Text Translation -->
+<div class="flex items-center gap-4 px-4 min-h-[80px] py-3 justify-between hover:bg-white/5 active:bg-white/10 transition-colors cursor-pointer group">
+<div class="flex items-center gap-4 overflow-hidden">
+<div class="text-primary flex items-center justify-center rounded-2xl bg-primary/15 shrink-0 size-12 group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined" style="font-size: 24px;">text_fields</span>
+</div>
+<div class="flex flex-col justify-center gap-1 overflow-hidden">
+<div class="flex items-center gap-2">
+<p class="text-black dark:text-white text-base font-semibold leading-tight truncate">Spanish <span class="text-text-secondary font-normal mx-1">→</span> Vietnamese</p>
+</div>
+<p class="text-text-secondary text-sm font-normal leading-normal truncate">¿Dónde está la biblioteca? → Thư viện ở đâu?</p>
+</div>
+</div>
+<button class="shrink-0 size-10 flex items-center justify-center rounded-full hover:bg-white/10 active:scale-90 transition-all text-text-secondary hover:text-yellow-400">
+<span class="material-symbols-outlined" style="font-size: 24px;">star</span>
+</button>
+</div>
+</div>
+<!-- Spacer for Bottom Navigation -->
+<div class="h-10"></div>
+</div>
+<!-- Bottom Navigation Bar (Fixed) -->
+<div class="fixed bottom-0 left-0 w-full h-[84px] bg-background-light dark:bg-[#151f28] border-t border-[#233648] dark:border-opacity-30 flex items-start justify-around pt-3 pb-8 z-30 shadow-[0_-5px_15px_rgba(0,0,0,0.3)]">
+<button class="flex flex-col items-center gap-1 w-16 group">
+<span class="material-symbols-outlined text-text-secondary group-hover:text-primary transition-colors" style="font-size: 28px;">translate</span>
+<span class="text-[10px] font-medium text-text-secondary group-hover:text-primary">Dịch</span>
+</button>
+<button class="flex flex-col items-center gap-1 w-16 group">
+<span class="material-symbols-outlined text-primary filled transition-colors" style="font-size: 28px;">history</span>
+<span class="text-[10px] font-medium text-primary">Lịch sử</span>
+</button>
+<button class="flex flex-col items-center gap-1 w-16 group">
+<span class="material-symbols-outlined text-text-secondary group-hover:text-primary transition-colors" style="font-size: 28px;">star</span>
+<span class="text-[10px] font-medium text-text-secondary group-hover:text-primary">Đã lưu</span>
+</button>
+<button class="flex flex-col items-center gap-1 w-16 group">
+<span class="material-symbols-outlined text-text-secondary group-hover:text-primary transition-colors" style="font-size: 28px;">settings</span>
+<span class="text-[10px] font-medium text-text-secondary group-hover:text-primary">Cài đặt</span>
+</button>
+</div>
+</body></html>

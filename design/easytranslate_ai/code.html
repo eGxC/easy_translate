@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>EasyTranslate AI</title>
+    
+    <!-- Fonts and Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                        "surface-dark": "#1e293b",
+                        "surface-light": "#ffffff",
+                        "surface-highlight": "#2A3441",
+                        "bubble-partner": "#233648",
+                        "text-muted": "#92adc9",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "3xl": "1.5rem", "full": "9999px" },
+                    boxShadow: {
+                        'glow': '0 0 40px -10px rgba(19, 127, 236, 0.3)',
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.5s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                },
+            },
+        }
+    </script>
+
+    <!-- React Dependencies -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/history@5/umd/history.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-router@6.3.0/umd/react-router.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-router-dom@6.3.0/umd/react-router-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* Hide scrollbar utility */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display antialiased">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+        const { createRoot } = ReactDOM;
+        const { MemoryRouter, Routes, Route, Link, useNavigate, useLocation } = ReactRouterDOM;
+
+        // --- Common Components ---
+
+        const BottomNav = () => {
+            const navigate = useNavigate();
+            const location = useLocation();
+            const currentPath = location.pathname;
+
+            const isActive = (path) => currentPath === path ? "text-primary" : "text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-200";
+            const iconStyle = (path) => currentPath === path ? { fontVariationSettings: "'FILL' 1" } : {};
+
+            return (
+                <nav className="fixed bottom-0 left-0 w-full bg-surface-light dark:bg-[#16202c] border-t border-slate-200 dark:border-slate-800 pb-safe pt-2 px-6 z-30 pb-4">
+                    <div className="flex justify-between items-center">
+                        <button onClick={() => navigate('/')} className={`flex flex-col items-center gap-1 min-w-[64px] group ${isActive('/')}`}>
+                            <span className="material-symbols-outlined transition-transform group-hover:scale-110" style={iconStyle('/')}>home</span>
+                            <span className="text-[10px] font-medium">Home</span>
+                        </button>
+                        <button onClick={() => navigate('/phrasebook')} className={`flex flex-col items-center gap-1 min-w-[64px] group ${isActive('/phrasebook')}`}>
+                            <span className="material-symbols-outlined transition-colors" style={iconStyle('/phrasebook')}>book</span>
+                            <span className="text-[10px] font-medium">Phrasebook</span>
+                        </button>
+                        <button onClick={() => navigate('/history')} className={`flex flex-col items-center gap-1 min-w-[64px] group ${isActive('/history')}`}>
+                            <span className="material-symbols-outlined transition-colors" style={iconStyle('/history')}>schedule</span>
+                            <span className="text-[10px] font-medium">History</span>
+                        </button>
+                        <button onClick={() => navigate('/settings')} className={`flex flex-col items-center gap-1 min-w-[64px] group ${isActive('/settings')}`}>
+                            <span className="material-symbols-outlined transition-colors" style={iconStyle('/settings')}>settings</span>
+                            <span className="text-[10px] font-medium">Settings</span>
+                        </button>
+                    </div>
+                </nav>
+            );
+        };
+
+        // --- Screen Components ---
+
+        const HomePage = () => {
+            const navigate = useNavigate();
+
+            return (
+                <div className="relative flex min-h-screen w-full flex-col overflow-hidden pb-20">
+                    <header className="flex items-center justify-between px-5 py-4 bg-background-light dark:bg-background-dark z-20">
+                        <h2 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">EasyTranslate AI</h2>
+                        <button onClick={() => navigate('/history')} className="flex items-center justify-center w-10 h-10 rounded-full text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors">
+                            <span className="material-symbols-outlined" style={{fontSize: "24px"}}>history</span>
+                        </button>
+                    </header>
+
+                    <main className="flex-1 flex flex-col px-5 gap-6">
+                        {/* Input Area */}
+                        <div className="flex flex-col w-full shadow-lg rounded-2xl overflow-hidden bg-surface-light dark:bg-surface-dark border border-slate-200 dark:border-slate-800">
+                            <div className="flex items-center justify-between p-2 border-b border-slate-100 dark:border-slate-700/50 bg-slate-50 dark:bg-[#16202c]">
+                                <button className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg text-primary font-semibold hover:bg-white dark:hover:bg-surface-dark transition-colors">English</button>
+                                <button className="flex shrink-0 items-center justify-center w-10 h-10 rounded-full text-slate-400 hover:text-primary hover:bg-white dark:hover:bg-surface-dark transition-colors">
+                                    <span className="material-symbols-outlined" style={{fontSize: "20px"}}>swap_horiz</span>
+                                </button>
+                                <button className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg text-slate-700 dark:text-slate-300 font-semibold hover:bg-white dark:hover:bg-surface-dark transition-colors">Vietnamese</button>
+                            </div>
+                            <div className="relative w-full">
+                                <textarea onClick={() => navigate('/text-translate')} className="w-full min-h-[160px] resize-none bg-transparent p-5 text-lg placeholder:text-slate-400 dark:placeholder:text-slate-500 border-none focus:ring-0 text-slate-900 dark:text-white leading-relaxed cursor-pointer" placeholder="Enter text to translate..." readOnly></textarea>
+                                <div className="flex items-center justify-between px-4 pb-4">
+                                    <button className="text-slate-400 hover:text-primary transition-colors p-2">
+                                        <span className="material-symbols-outlined" style={{fontSize: "24px"}}>content_paste</span>
+                                    </button>
+                                    <button onClick={() => navigate('/text-translate')} className="bg-primary hover:bg-blue-600 text-white px-6 py-2 rounded-full font-medium shadow-md shadow-blue-500/20 transition-all active:scale-95 flex items-center gap-2">
+                                        <span>Translate</span>
+                                        <span className="material-symbols-outlined" style={{fontSize: "20px"}}>arrow_forward</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Features Grid */}
+                        <div>
+                            <h3 className="text-sm font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-3 px-1">Translation Modes</h3>
+                            <div className="grid grid-cols-2 gap-3">
+                                <div onClick={() => navigate('/voice')} className="group relative flex flex-col items-start justify-end p-5 h-36 rounded-2xl overflow-hidden cursor-pointer shadow-sm hover:shadow-md transition-all active:scale-95">
+                                    <div className="absolute inset-0 bg-gradient-to-br from-blue-500 to-blue-700 opacity-90"></div>
+                                    <div className="relative z-10 flex flex-col gap-2">
+                                        <div className="bg-white/20 w-10 h-10 rounded-full flex items-center justify-center backdrop-blur-sm">
+                                            <span className="material-symbols-outlined text-white" style={{fontSize: "24px"}}>mic</span>
+                                        </div>
+                                        <p className="text-white font-bold text-lg leading-tight">Voice</p>
+                                    </div>
+                                </div>
+                                <div onClick={() => navigate('/camera')} className="group relative flex flex-col items-start justify-end p-5 h-36 rounded-2xl overflow-hidden cursor-pointer shadow-sm hover:shadow-md transition-all active:scale-95">
+                                    <div className="absolute inset-0 bg-gradient-to-br from-indigo-500 to-purple-600 opacity-90"></div>
+                                    <div className="relative z-10 flex flex-col gap-2">
+                                        <div className="bg-white/20 w-10 h-10 rounded-full flex items-center justify-center backdrop-blur-sm">
+                                            <span className="material-symbols-outlined text-white" style={{fontSize: "24px"}}>photo_camera</span>
+                                        </div>
+                                        <p className="text-white font-bold text-lg leading-tight">Camera</p>
+                                    </div>
+                                </div>
+                                <div onClick={() => navigate('/voice')} className="group relative flex flex-col items-start justify-end p-5 h-36 rounded-2xl overflow-hidden cursor-pointer shadow-sm hover:shadow-md transition-all active:scale-95">
+                                    <div className="absolute inset-0 bg-gradient-to-br from-emerald-500 to-teal-700 opacity-90"></div>
+                                    <div className="relative z-10 flex flex-col gap-2">
+                                        <div className="bg-white/20 w-10 h-10 rounded-full flex items-center justify-center backdrop-blur-sm">
+                                            <span className="material-symbols-outlined text-white" style={{fontSize: "24px"}}>forum</span>
+                                        </div>
+                                        <p className="text-white font-bold text-lg leading-tight">Conversation</p>
+                                    </div>
+                                </div>
+                                <div onClick={() => navigate('/ar-camera')} className="group relative flex flex-col items-start justify-end p-5 h-36 rounded-2xl overflow-hidden cursor-pointer shadow-sm hover:shadow-md transition-all active:scale-95">
+                                    <div className="absolute inset-0 bg-gradient-to-br from-orange-500 to-red-600 opacity-90"></div>
+                                    <div className="relative z-10 flex flex-col gap-2">
+                                        <div className="bg-white/20 w-10 h-10 rounded-full flex items-center justify-center backdrop-blur-sm">
+                                            <span className="material-symbols-outlined text-white" style={{fontSize: "24px"}}>subtitles</span>
+                                        </div>
+                                        <p className="text-white font-bold text-lg leading-tight">Subtitle AR</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </main>
+                    <BottomNav />
+                </div>
+            );
+        };
+
+        const TextTranslatePage = () => {
+            const navigate = useNavigate();
+            return (
+                <div className="relative flex h-screen w-full flex-col overflow-hidden bg-background-light dark:bg-background-dark">
+                    <header className="flex items-center justify-between px-5 pt-14 pb-4 bg-background-light dark:bg-background-dark z-20 shrink-0">
+                        <div className="w-10 flex justify-start">
+                            <button onClick={() => navigate(-1)} className="flex items-center justify-center size-9 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+                                <span className="material-symbols-outlined text-slate-900 dark:text-white">arrow_back</span>
+                            </button>
+                        </div>
+                        <h1 className="text-[19px] font-bold tracking-tight text-[#111418] dark:text-white">Dịch Văn bản</h1>
+                        <div className="w-10 flex justify-end">
+                            <button onClick={() => navigate('/history')} className="flex items-center justify-center size-9 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+                                <span className="material-symbols-outlined text-[#92adc9]">history</span>
+                            </button>
+                        </div>
+                    </header>
+
+                    <div className="px-5 pb-4 shrink-0 z-20">
+                        <div className="flex items-center justify-between bg-white dark:bg-surface-dark rounded-full p-1.5 shadow-[0_2px_8px_rgba(0,0,0,0.04)] dark:shadow-none border border-gray-100 dark:border-gray-800">
+                            <button className="flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-full bg-primary/10 text-primary font-semibold text-[15px] transition-colors">Tiếng Việt</button>
+                            <button className="mx-1 flex items-center justify-center size-10 text-gray-400 dark:text-gray-500 hover:bg-gray-100 dark:hover:bg-white/5 rounded-full transition-colors group">
+                                <span className="material-symbols-outlined text-[22px] group-hover:rotate-180 transition-transform duration-300">swap_horiz</span>
+                            </button>
+                            <button className="flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-full text-gray-600 dark:text-gray-400 font-medium text-[15px] hover:bg-gray-50 dark:hover:bg-white/5 transition-colors">Tiếng Anh</button>
+                        </div>
+                    </div>
+
+                    <main className="flex-1 overflow-y-auto no-scrollbar px-5 pb-24 flex flex-col gap-5">
+                        <div className="w-full bg-white dark:bg-surface-dark rounded-3xl p-5 shadow-sm min-h-[200px] flex flex-col border border-gray-100 dark:border-gray-800 relative group transition-all">
+                            <div className="flex justify-between items-center mb-3">
+                                <span className="text-[11px] font-bold text-gray-400 uppercase tracking-widest">Ngôn ngữ gốc</span>
+                                <button className="text-gray-300 dark:text-gray-600 hover:text-gray-500 dark:hover:text-gray-400 p-1 rounded-full transition-colors">
+                                    <span className="material-symbols-outlined text-[20px]">close</span>
+                                </button>
+                            </div>
+                            <label className="flex-1 flex flex-col cursor-text">
+                                <textarea className="w-full flex-1 bg-transparent border-none outline-none ring-0 focus:ring-0 resize-none text-[22px] leading-relaxed placeholder:text-gray-300 dark:placeholder:text-gray-600 text-[#111418] dark:text-white font-normal py-0 pl-0" placeholder="Nhập văn bản tại đây..." defaultValue="Xin chào, hôm nay bạn thế nào?"></textarea>
+                            </label>
+                            <div className="flex justify-between items-center mt-4">
+                                <button className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-gray-50 dark:bg-black/20 hover:bg-gray-100 dark:hover:bg-black/40 text-xs font-medium text-gray-500 dark:text-gray-400 transition-colors">
+                                    <span className="material-symbols-outlined text-[16px]">content_paste</span>
+                                    Dán
+                                </button>
+                                <span className="text-xs font-medium text-gray-300 dark:text-gray-600">32 / 5000</span>
+                            </div>
+                        </div>
+
+                        <div className="flex justify-center -my-3 relative z-10 pointer-events-none">
+                            <div className="pointer-events-auto flex items-center justify-center size-14 rounded-full bg-primary shadow-lg shadow-primary/30 text-white hover:scale-105 active:scale-95 transition-transform cursor-pointer">
+                                <span className="material-symbols-outlined text-[26px]">translate</span>
+                            </div>
+                        </div>
+
+                        <div className="w-full bg-[#f0f7ff] dark:bg-[#15202b] rounded-3xl p-5 shadow-sm min-h-[220px] flex flex-col border border-blue-50 dark:border-[#1e2d3d]">
+                            <div className="flex justify-between items-center mb-4">
+                                <span className="text-[11px] font-bold text-primary uppercase tracking-widest">Bản dịch</span>
+                                <span className="size-2 rounded-full bg-green-400 animate-pulse"></span>
+                            </div>
+                            <div className="flex-1">
+                                <p className="text-[22px] leading-relaxed font-medium text-[#111418] dark:text-white">Hello, how are you today?</p>
+                                <p className="text-sm font-mono text-gray-400 dark:text-gray-500 mt-2">/həˈloʊ, haʊ ɑːr juː təˈdeɪ?/</p>
+                            </div>
+                            <div className="grid grid-cols-4 gap-2 mt-6 pt-4 border-t border-blue-100 dark:border-[#1e2d3d]">
+                                <button className="flex flex-col items-center gap-1 group">
+                                    <div className="size-10 rounded-full flex items-center justify-center bg-white dark:bg-white/5 text-primary shadow-sm group-hover:bg-blue-50 dark:group-hover:bg-white/10 transition-colors">
+                                        <span className="material-symbols-outlined text-[22px]">volume_up</span>
+                                    </div>
+                                    <span className="text-[10px] font-medium text-gray-500 dark:text-gray-400">Nghe</span>
+                                </button>
+                                <button className="flex flex-col items-center gap-1 group">
+                                    <div className="size-10 rounded-full flex items-center justify-center bg-white dark:bg-white/5 text-gray-600 dark:text-gray-300 shadow-sm group-hover:bg-gray-50 dark:group-hover:bg-white/10 transition-colors">
+                                        <span className="material-symbols-outlined text-[22px]">content_copy</span>
+                                    </div>
+                                    <span className="text-[10px] font-medium text-gray-500 dark:text-gray-400">Sao chép</span>
+                                </button>
+                                <button className="flex flex-col items-center gap-1 group">
+                                    <div className="size-10 rounded-full flex items-center justify-center bg-white dark:bg-white/5 text-gray-600 dark:text-gray-300 shadow-sm group-hover:bg-gray-50 dark:group-hover:bg-white/10 transition-colors">
+                                        <span className="material-symbols-outlined text-[22px]">share</span>
+                                    </div>
+                                    <span className="text-[10px] font-medium text-gray-500 dark:text-gray-400">Chia sẻ</span>
+                                </button>
+                                <button className="flex flex-col items-center gap-1 group">
+                                    <div className="size-10 rounded-full flex items-center justify-center bg-white dark:bg-white/5 text-gray-600 dark:text-gray-300 shadow-sm group-hover:bg-gray-50 dark:group-hover:bg-white/10 transition-colors">
+                                        <span className="material-symbols-outlined text-[22px]">fullscreen</span>
+                                    </div>
+                                    <span className="text-[10px] font-medium text-gray-500 dark:text-gray-400">Phóng to</span>
+                                </button>
+                            </div>
+                        </div>
+                         <div className="h-6"></div>
+                    </main>
+                    
+                    {/* Bottom Floating Nav simulation for this screen specifically */}
+                    <nav className="absolute bottom-0 left-0 w-full bg-white/95 dark:bg-[#101922]/95 backdrop-blur-md border-t border-gray-200 dark:border-gray-800 pb-8 pt-3 px-2 z-50">
+                        <div className="flex items-center justify-around">
+                            <button className="flex flex-col items-center gap-1 p-2 w-16 text-primary">
+                                <span className="material-symbols-outlined fill text-[26px]">translate</span>
+                                <span className="text-[10px] font-semibold">Dịch</span>
+                            </button>
+                            <button onClick={() => navigate('/voice')} className="flex flex-col items-center gap-1 p-2 w-16 text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors">
+                                <span className="material-symbols-outlined text-[26px]">mic</span>
+                                <span className="text-[10px] font-medium">Giọng nói</span>
+                            </button>
+                            <button onClick={() => navigate('/camera')} className="flex flex-col items-center gap-1 p-2 w-16 text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors">
+                                <span className="material-symbols-outlined text-[26px]">photo_camera</span>
+                                <span className="text-[10px] font-medium">Camera</span>
+                            </button>
+                            <button onClick={() => navigate('/voice')} className="flex flex-col items-center gap-1 p-2 w-16 text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors">
+                                <span className="material-symbols-outlined text-[26px]">forum</span>
+                                <span className="text-[10px] font-medium">Hội thoại</span>
+                            </button>
+                        </div>
+                    </nav>
+                </div>
+            );
+        };
+
+        const VoiceTranslatePage = () => {
+            const navigate = useNavigate();
+            return (
+                <div className="font-display bg-background-light dark:bg-background-dark text-slate-900 dark:text-white h-screen w-full overflow-hidden flex flex-col selection:bg-primary/30">
+                    <header className="flex items-center justify-between p-4 pb-2 bg-background-light dark:bg-background-dark z-10 shrink-0">
+                        <div onClick={() => navigate(-1)} className="flex size-10 shrink-0 items-center justify-center cursor-pointer text-slate-900 dark:text-white hover:bg-black/5 dark:hover:bg-white/10 rounded-full transition-colors">
+                            <span className="material-symbols-outlined">arrow_back</span>
+                        </div>
+                        <h2 className="text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">Voice Translate</h2>
+                        <div className="flex w-10 items-center justify-end">
+                            <button onClick={() => navigate('/settings')} className="flex items-center justify-center size-10 text-slate-900 dark:text-white hover:bg-black/5 dark:hover:bg-white/10 rounded-full transition-colors">
+                                <span className="material-symbols-outlined">settings</span>
+                            </button>
+                        </div>
+                    </header>
+                    <div className="px-4 py-2 shrink-0 bg-background-light dark:bg-background-dark">
+                        <div className="flex h-12 w-full items-center justify-between rounded-full bg-white dark:bg-surface-dark p-1 shadow-sm border border-slate-200 dark:border-slate-800">
+                            <button className="flex-1 h-full rounded-full flex items-center justify-center gap-2 hover:bg-slate-50 dark:hover:bg-white/5 transition-colors">
+                                <span className="text-sm font-semibold text-slate-700 dark:text-slate-200">Vietnamese</span>
+                            </button>
+                            <button className="size-8 rounded-full bg-slate-100 dark:bg-bubble-partner flex items-center justify-center text-primary shrink-0 mx-1 shadow-sm">
+                                <span className="material-symbols-outlined text-[18px]">sync_alt</span>
+                            </button>
+                            <button className="flex-1 h-full rounded-full flex items-center justify-center gap-2 hover:bg-slate-50 dark:hover:bg-white/5 transition-colors">
+                                <span className="text-sm font-semibold text-slate-700 dark:text-slate-200">English</span>
+                            </button>
+                        </div>
+                    </div>
+                    <main className="flex-1 overflow-y-auto px-4 py-4 flex flex-col gap-6 w-full max-w-xl mx-auto">
+                        <div className="flex justify-center my-2">
+                            <span className="text-xs font-medium text-text-muted bg-surface-dark/50 px-3 py-1 rounded-full">Today, 10:23 AM</span>
+                        </div>
+                        
+                        {/* Partner */}
+                        <div className="flex items-end gap-3 self-start max-w-[85%] group">
+                            <div className="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 shrink-0 border border-slate-700 shadow-sm" style={{backgroundImage: 'url("https://lh3.googleusercontent.com/aida-public/AB6AXuApqk-ACjdXw9i91jAbQuSUaxjrbzepbygIpBrLvWFmm9XI6_EadhK6viM06fjemXKwb7NM49tGLU1soPGi9PKfr6XYXq4UNvfg4_DEu1G4XeK15Gn485erLnxFxVHcqkJzsR4MBZ9HyK5qXjK7T-aJ1puUe0jM1CulycJQ7Zt_OtankAlU26i4zZR94M5SFtGHgrp_0yRsofl06DOCrrwsFxS_WqXUu9qCJH6BqQAtlsXfA07Arboipciir8c2njImu1khIxE7yFw")'}}></div>
+                            <div className="flex flex-col gap-1 items-start">
+                                <div className="flex flex-col rounded-2xl rounded-bl-none px-5 py-3 bg-white dark:bg-bubble-partner text-slate-900 dark:text-white shadow-sm border border-slate-200 dark:border-slate-700/50">
+                                    <p className="text-lg font-bold leading-snug">Hello, how can I help you today?</p>
+                                    <div className="h-[1px] w-full bg-slate-200 dark:bg-slate-600/50 my-2"></div>
+                                    <p className="text-[13px] font-medium text-slate-500 dark:text-text-muted">Xin chào, tôi có thể giúp gì cho bạn hôm nay?</p>
+                                </div>
+                            </div>
+                        </div>
+
+                         {/* User */}
+                        <div className="flex items-end gap-3 self-end max-w-[85%] justify-end group">
+                            <div className="flex flex-col gap-1 items-end">
+                                <div className="flex flex-col rounded-2xl rounded-br-none px-5 py-3 bg-primary text-white shadow-md">
+                                    <p className="text-[13px] font-medium text-blue-100 text-right mb-1">Tôi muốn tìm đường đến nhà ga gần nhất.</p>
+                                    <div className="h-[1px] w-full bg-white/20 my-1"></div>
+                                    <p className="text-lg font-bold leading-snug text-right">I would like to find the way to the nearest station.</p>
+                                </div>
+                            </div>
+                             <div className="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 shrink-0 border border-slate-700 shadow-sm" style={{backgroundImage: 'url("https://lh3.googleusercontent.com/aida-public/AB6AXuDs_q4NBJqSeQ5xvHDrKhwFOHaBajAW-EAca25ndVtaxg9eKyJSUU4GpWIS404vaXnBMUrYGBixXMZcQqSRhMdjFEvEiOSUxbwZzXqkDN9YyWzZpbhDFX45tn7AuaX-ewJlbF6V2ci87KRndIIE8wAWeBladxwqA57L6G0RtroEdxklNHesiGcZfz71JN1U9kTmkzpnBBbgWu_bnPC8G4Dm5vn-2fwe1Vt8o8m51KMrhU1gHEgSYEgLuH01Ze8qYQnsIspgPRZ_8Fg")'}}></div>
+                        </div>
+
+                         {/* Partner Response (Typing) */}
+                        <div className="flex items-end gap-3 self-start max-w-[85%] group">
+                            <div className="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 shrink-0 border border-slate-700 shadow-sm" style={{backgroundImage: 'url("https://lh3.googleusercontent.com/aida-public/AB6AXuApqk-ACjdXw9i91jAbQuSUaxjrbzepbygIpBrLvWFmm9XI6_EadhK6viM06fjemXKwb7NM49tGLU1soPGi9PKfr6XYXq4UNvfg4_DEu1G4XeK15Gn485erLnxFxVHcqkJzsR4MBZ9HyK5qXjK7T-aJ1puUe0jM1CulycJQ7Zt_OtankAlU26i4zZR94M5SFtGHgrp_0yRsofl06DOCrrwsFxS_WqXUu9qCJH6BqQAtlsXfA07Arboipciir8c2njImu1khIxE7yFw")'}}></div>
+                             <div className="flex flex-col gap-1 items-start">
+                                <div className="flex flex-col rounded-2xl rounded-bl-none px-5 py-3 bg-white dark:bg-bubble-partner text-slate-900 dark:text-white shadow-sm border border-slate-200 dark:border-slate-700/50">
+                                    <div className="flex items-center gap-1 h-6">
+                                        <div className="w-1.5 h-1.5 bg-slate-400 rounded-full animate-bounce"></div>
+                                        <div className="w-1.5 h-1.5 bg-slate-400 rounded-full animate-bounce delay-75"></div>
+                                        <div className="w-1.5 h-1.5 bg-slate-400 rounded-full animate-bounce delay-150"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div className="h-40"></div>
+                    </main>
+
+                    <footer className="absolute bottom-0 w-full bg-white dark:bg-[#0d141c] rounded-t-3xl shadow-[0_-4px_20px_rgba(0,0,0,0.2)] p-6 pb-8 z-30 border-t border-slate-100 dark:border-slate-800">
+                        <div className="flex items-center justify-between max-w-md mx-auto relative">
+                            <div className="flex flex-col items-center gap-2">
+                                <button className="size-20 rounded-full bg-slate-100 dark:bg-surface-dark border-2 border-transparent active:border-primary active:bg-primary/10 flex items-center justify-center text-slate-700 dark:text-white shadow-md transition-all duration-200 active:scale-95 group">
+                                    <span className="material-symbols-outlined text-[32px] group-active:text-primary">mic</span>
+                                </button>
+                                <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Vietnamese</span>
+                            </div>
+                            <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 -mt-3">
+                                <button className="flex flex-col items-center justify-center gap-1 group">
+                                    <div className="size-14 rounded-full bg-primary shadow-lg shadow-primary/30 flex items-center justify-center text-white transition-transform active:scale-90 hover:brightness-110">
+                                        <span className="material-symbols-outlined text-[28px] animate-pulse">graphic_eq</span>
+                                    </div>
+                                    <span className="text-[10px] font-bold uppercase tracking-wider text-primary mt-1">Auto</span>
+                                </button>
+                            </div>
+                            <div className="flex flex-col items-center gap-2">
+                                <button className="size-20 rounded-full bg-slate-100 dark:bg-surface-dark border-2 border-transparent active:border-primary active:bg-primary/10 flex items-center justify-center text-slate-700 dark:text-white shadow-md transition-all duration-200 active:scale-95 group">
+                                    <span className="material-symbols-outlined text-[32px] group-active:text-primary">mic</span>
+                                </button>
+                                <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">English</span>
+                            </div>
+                        </div>
+                    </footer>
+                </div>
+            );
+        };
+
+        const CameraTranslatePage = () => {
+            const navigate = useNavigate();
+            return (
+                 <div className="relative h-screen w-full flex flex-col bg-black overflow-hidden group/design-root">
+                    <div className="absolute inset-0 z-0">
+                        <img className="h-full w-full object-cover opacity-90" src="https://lh3.googleusercontent.com/aida-public/AB6AXuClfcmCfQ-zQ4GO6_OUwsYQrD7NAoQiMOw96W_1Qx_8AIqqLhSA30W--FRg1oK_vKOrv84vFL-_zZZDoCPBa-xtQ-hp5oOPY3o86_pRmqsasSyX4YVdEJlBdBu0bGs-dqdrglq9EPpuT2pUJja0DDyfDcNVfgJWwgsDi4bS_D93xevi1lSo9Ee4PGqpNr9RBec7UC9G5vSoQvfPvT0t57x_FWoilk2BlUDdaCFgBICcDuV40x966odQaLpV_aiWB83D_aA_6r9V7uU" />
+                        <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/60 pointer-events-none"></div>
+                    </div>
+                    <div className="relative z-20 flex flex-col pt-12 pb-4 px-4 gap-4">
+                        <div className="flex items-center justify-between">
+                            <button onClick={() => navigate(-1)} className="flex items-center justify-center size-10 rounded-full bg-black/60 backdrop-blur-md text-white hover:bg-white/20 transition-colors">
+                                <span className="material-symbols-outlined text-2xl">close</span>
+                            </button>
+                            <button className="flex items-center gap-2 h-10 px-4 rounded-full bg-black/60 backdrop-blur-md text-white hover:bg-white/20 transition-colors border border-white/10">
+                                <span className="text-sm font-semibold tracking-wide">EN</span>
+                                <span className="material-symbols-outlined text-sm">arrow_forward</span>
+                                <span className="text-sm font-semibold tracking-wide">VI</span>
+                                <span className="material-symbols-outlined text-lg ml-1">expand_more</span>
+                            </button>
+                            <button className="flex items-center justify-center size-10 rounded-full bg-black/60 backdrop-blur-md text-white hover:bg-white/20 transition-colors">
+                                <span className="material-symbols-outlined text-xl" style={{fontVariationSettings: "'FILL' 0"}}>flash_off</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div className="flex-1 relative z-10 flex items-center justify-center pointer-events-none">
+                        <div className="relative w-72 h-48 rounded-xl border border-white/20">
+                            <div className="absolute top-0 left-0 w-6 h-6 border-t-4 border-l-4 border-primary rounded-tl-lg"></div>
+                            <div className="absolute top-0 right-0 w-6 h-6 border-t-4 border-r-4 border-primary rounded-tr-lg"></div>
+                            <div className="absolute bottom-0 left-0 w-6 h-6 border-b-4 border-l-4 border-primary rounded-bl-lg"></div>
+                            <div className="absolute bottom-0 right-0 w-6 h-6 border-b-4 border-r-4 border-primary rounded-br-lg"></div>
+                            <div className="absolute top-1/2 left-1/4 transform -translate-y-1/2 bg-primary/90 text-white text-sm font-medium px-2 py-1 rounded shadow-lg backdrop-blur-sm">Nhà Hàng</div>
+                        </div>
+                    </div>
+
+                    <div className="relative z-20 w-full flex flex-col items-center pb-8 pt-4 gap-6 bg-gradient-to-t from-black/90 via-black/50 to-transparent">
+                        <div className="flex p-1 rounded-full bg-black/60 backdrop-blur-xl border border-white/5">
+                            <label className="cursor-pointer relative">
+                                <input className="peer sr-only" name="mode" type="radio" value="instant"/>
+                                <div className="px-5 py-2 rounded-full text-sm font-medium text-white/60 peer-checked:text-white peer-checked:bg-primary transition-all duration-300">Instant</div>
+                            </label>
+                             <label className="cursor-pointer relative">
+                                <input defaultChecked className="peer sr-only" name="mode" type="radio" value="scan"/>
+                                <div className="px-5 py-2 rounded-full text-sm font-medium text-white/60 peer-checked:text-white peer-checked:bg-primary transition-all duration-300">Scan</div>
+                            </label>
+                        </div>
+                        <div className="flex items-center justify-between w-full px-8 md:px-12 max-w-lg">
+                             <button className="group flex flex-col items-center gap-1 justify-center w-14">
+                                <div className="size-12 rounded-lg bg-white/10 overflow-hidden border-2 border-transparent group-hover:border-primary transition-colors relative">
+                                    <img className="h-full w-full object-cover opacity-80 group-hover:opacity-100" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHjBK1kNGfXmr_emtYLG8e5CYaYmPzv67v9nPScsmZvYC8qpVAi0c_KHcnBRdgBpsurdHUz35LY4AYXQ5RmhJUYBhhCJFozpk0-n8g77PQIpKXrDmcMEUCxUc3ViBlACLZl861N9JooKmLji-ZBDpH8TEn9hAUXRYKmThf5sGl8x-ezniS7vJJHx101pz-lBQW1sjTKSQO0yUwvv0YhQTFPGRrElqw9NkZV9eMPCPQvXnObOefeh804m8WIkMq-CkWx6OYtYG_NaM"/>
+                                </div>
+                            </button>
+                            <button className="relative group flex items-center justify-center">
+                                <div className="size-20 rounded-full border-4 border-white/30 group-hover:border-white/50 transition-colors"></div>
+                                <div className="absolute size-16 bg-white rounded-full transition-transform transform group-active:scale-90 shadow-[0_0_20px_rgba(255,255,255,0.3)]"></div>
+                                <span className="absolute material-symbols-outlined text-primary text-3xl font-bold">search</span>
+                            </button>
+                            <button onClick={() => navigate('/history')} className="group flex flex-col items-center gap-1 justify-center w-14">
+                                <div className="size-12 rounded-full bg-black/60 backdrop-blur-md flex items-center justify-center text-white group-hover:bg-white/20 transition-colors">
+                                    <span className="material-symbols-outlined text-2xl">history</span>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                 </div>
+            );
+        };
+
+        const ARCameraPage = () => {
+             const navigate = useNavigate();
+             return (
+                 <div className="bg-background-dark text-white font-display antialiased overflow-hidden selection:bg-primary selection:text-white h-screen flex flex-col">
+                    <div className="absolute inset-0 z-0 bg-cover bg-center" style={{backgroundImage: "linear-gradient(180deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0) 20%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.8) 100%), url('https://lh3.googleusercontent.com/aida-public/AB6AXuBr-phGhkFcTwGeagH66DcLA6puGG02X6iiUa32lFKhKQJrckhZo8-TXd8IiHE9ccPpdYzvtngOYO-bYrbrgcIGydLzv_NVIeubq5w7AShQWyiN9vy5FCqL2EGomDkZJWm6D9fMBP4uUnGx10a9SSpyLhsU_ZR91gFQuirRyhAYIohuBElgH3peHTKpzZGQADr7eO1xhi6whWHRmkX6qpcFwC-k-ubekHaHMBqCyhorZqVh0qNzKANtSw9UPrxOqIULMlY1CHRkGRc')"}}></div>
+                    <div className="absolute inset-0 z-10 pointer-events-none">
+                        <div className="absolute top-[35%] left-6 w-[220px] h-[50px] border border-primary/50 bg-primary/10 rounded animate-pulse"></div>
+                        <div className="absolute top-[43%] left-6 max-w-[280px] bg-black/60 backdrop-blur-md rounded-lg shadow-xl border border-white/10 p-3 transform transition-all duration-300">
+                            <div className="flex items-start gap-3">
+                                <div className="flex-1">
+                                    <p className="text-xs text-gray-300 mb-0.5 opacity-80 uppercase tracking-wider font-semibold">Detected: Phở Bò</p>
+                                    <h3 className="text-xl font-bold text-white leading-tight">Beef Noodle Soup</h3>
+                                    <p className="text-sm text-gray-200 mt-1">Traditional Vietnamese soup consisting of broth, rice noodles, and herbs.</p>
+                                </div>
+                                <div className="bg-primary/20 p-1.5 rounded-full text-primary">
+                                    <span className="material-symbols-outlined text-lg">translate</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div className="relative z-20 pt-14 pb-4 px-5 flex items-center justify-between bg-gradient-to-b from-black/80 to-transparent">
+                        <button onClick={() => navigate(-1)} className="size-10 flex items-center justify-center rounded-full bg-black/20 backdrop-blur-md text-white hover:bg-white/10 transition-colors">
+                            <span className="material-symbols-outlined">close</span>
+                        </button>
+                        <div className="flex items-center gap-2 bg-black/30 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/5">
+                            <div className="size-2 rounded-full bg-green-500 animate-pulse"></div>
+                            <span className="text-sm font-medium tracking-wide">Live AR</span>
+                        </div>
+                        <div className="flex items-center gap-3">
+                             <button className="size-10 flex items-center justify-center rounded-full bg-black/20 backdrop-blur-md text-white hover:bg-white/10 transition-colors">
+                                <span className="material-symbols-outlined fill">flash_on</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div className="flex-1"></div>
+                     <div className="relative z-20 flex flex-col items-center bg-gradient-to-t from-black via-black/90 to-transparent pt-16 pb-8 px-4">
+                        <div className="mb-6">
+                            <button className="group flex items-center gap-3 h-10 px-4 rounded-full bg-[#233648] hover:bg-[#2c4359] border border-white/10 shadow-lg transition-all active:scale-95">
+                                <span className="text-sm font-medium text-blue-200">Auto-Detect</span>
+                                <span className="material-symbols-outlined text-white/50 text-base">arrow_forward</span>
+                                <span className="text-sm font-bold text-white">Vietnamese</span>
+                            </button>
+                        </div>
+                        <div className="flex items-center justify-center w-full max-w-sm px-4">
+                             <button className="relative size-20 rounded-full flex items-center justify-center transition-transform active:scale-95 group">
+                                <div className="absolute inset-0 rounded-full border-[4px] border-white group-hover:border-primary transition-colors duration-300"></div>
+                                <div className="size-16 rounded-full bg-white group-hover:bg-primary transition-colors duration-300 shadow-[0_0_15px_rgba(255,255,255,0.3)]"></div>
+                                <span className="material-symbols-outlined text-black/50 group-hover:text-white/90 absolute z-10 text-3xl">center_focus_weak</span>
+                            </button>
+                        </div>
+                     </div>
+                 </div>
+             )
+        }
+
+        const HistoryPage = () => {
+            const navigate = useNavigate();
+            return (
+                <div className="relative flex h-full min-h-screen w-full flex-col overflow-y-auto pb-20 bg-background-light dark:bg-background-dark text-white">
+                    <div className="sticky top-0 z-20 flex flex-col gap-2 bg-background-light dark:bg-background-dark p-4 pb-2 border-b border-[#233648] dark:border-opacity-30">
+                        <div className="flex items-center h-12 justify-between">
+                            <button onClick={() => navigate(-1)} className="text-black dark:text-white flex size-12 shrink-0 items-center justify-start hover:text-primary transition-colors">
+                                <span className="material-symbols-outlined" style={{fontSize: "28px"}}>arrow_back_ios_new</span>
+                            </button>
+                            <div className="flex w-16 items-center justify-end">
+                                <button className="text-primary text-base font-bold leading-normal tracking-[0.015em] shrink-0 hover:opacity-80">Sửa</button>
+                            </div>
+                        </div>
+                        <h1 className="text-black dark:text-white tracking-tight text-[32px] font-bold leading-tight">Lịch sử</h1>
+                    </div>
+                     <div className="px-4 py-3 sticky top-[120px] z-10 bg-background-light dark:bg-background-dark">
+                        <label className="flex flex-col min-w-40 h-11 w-full">
+                            <div className="flex w-full flex-1 items-stretch rounded-xl h-full shadow-sm">
+                                <div className="text-text-secondary flex border-none bg-white dark:bg-[#233648] items-center justify-center pl-4 rounded-l-xl border-r-0">
+                                    <span className="material-symbols-outlined" style={{fontSize: "22px"}}>search</span>
+                                </div>
+                                <input className="flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-black dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border-none bg-white dark:bg-[#233648] focus:border-none h-full placeholder:text-text-secondary px-4 rounded-l-none border-l-0 pl-2 text-base font-normal leading-normal" placeholder="Tìm kiếm bản dịch..." />
+                            </div>
+                        </label>
+                    </div>
+                    <div className="flex gap-3 px-4 py-2 overflow-x-auto no-scrollbar w-full">
+                         <button className="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary pl-3 pr-4 shadow-lg shadow-primary/20 transition-transform active:scale-95">
+                            <span className="material-symbols-outlined text-white" style={{fontSize: "18px"}}>check</span>
+                            <p className="text-white text-sm font-semibold leading-normal">Tất cả</p>
+                        </button>
+                        <button className="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-[#233648] pl-3 pr-4 border border-transparent hover:border-primary/30 transition-colors">
+                            <span className="material-symbols-outlined text-black dark:text-white" style={{fontSize: "18px"}}>text_fields</span>
+                            <p className="text-black dark:text-white text-sm font-medium leading-normal">Văn bản</p>
+                        </button>
+                    </div>
+
+                    <div className="flex flex-col pb-4">
+                        <h3 className="text-text-secondary text-sm font-bold uppercase tracking-wider px-4 pb-2 pt-6">Hôm nay</h3>
+                        
+                        <div className="flex items-center gap-4 px-4 min-h-[80px] py-3 justify-between hover:bg-white/5 active:bg-white/10 transition-colors cursor-pointer group">
+                            <div className="flex items-center gap-4 overflow-hidden">
+                                <div className="text-primary flex items-center justify-center rounded-2xl bg-primary/15 shrink-0 size-12 group-hover:bg-primary group-hover:text-white transition-colors">
+                                    <span className="material-symbols-outlined" style={{fontSize: "24px"}}>photo_camera</span>
+                                </div>
+                                <div className="flex flex-col justify-center gap-1 overflow-hidden">
+                                    <div className="flex items-center gap-2">
+                                        <p className="text-black dark:text-white text-base font-semibold leading-tight truncate">English <span className="text-text-secondary font-normal mx-1">→</span> Vietnamese</p>
+                                    </div>
+                                    <p className="text-text-secondary text-sm font-normal leading-normal truncate">Exit sign keep clear → Biển báo thoát hiểm...</p>
+                                </div>
+                            </div>
+                            <button className="shrink-0 size-10 flex items-center justify-center rounded-full hover:bg-white/10 active:scale-90 transition-all text-text-secondary hover:text-yellow-400">
+                                <span className="material-symbols-outlined" style={{fontSize: "24px"}}>star</span>
+                            </button>
+                        </div>
+                    </div>
+                    <BottomNav />
+                </div>
+            )
+        }
+
+        const PhrasebookPage = () => {
+             const navigate = useNavigate();
+             return (
+                 <div className="relative flex h-screen w-full flex-col max-w-md mx-auto overflow-hidden bg-background-light dark:bg-background-dark shadow-2xl">
+                    <header className="flex items-center px-4 pt-6 pb-2 justify-between z-10 shrink-0">
+                        <button onClick={() => navigate(-1)} className="flex size-10 items-center justify-center rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors text-slate-900 dark:text-white">
+                            <span className="material-symbols-outlined text-[24px]">arrow_back_ios_new</span>
+                        </button>
+                        <h1 className="text-lg font-bold leading-tight tracking-tight flex-1 text-center pr-10 text-slate-900 dark:text-white">Sổ từ</h1>
+                    </header>
+                    <div className="px-4 py-2 shrink-0">
+                        <div className="flex w-full items-center rounded-xl bg-white dark:bg-surface-dark h-12 shadow-sm border border-slate-200 dark:border-slate-700/50">
+                            <div className="flex items-center justify-center pl-4 text-slate-400">
+                                <span className="material-symbols-outlined">search</span>
+                            </div>
+                            <input className="flex w-full bg-transparent border-none focus:ring-0 text-base font-normal text-slate-900 dark:text-white placeholder:text-slate-400 px-3 h-full rounded-xl" placeholder="Tìm kiếm cụm từ đã lưu..." />
+                        </div>
+                    </div>
+                    <div className="flex-1 overflow-y-auto px-4 pb-24 space-y-3 no-scrollbar mt-1">
+                        <div className="py-2">
+                            <p className="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">Hôm nay</p>
+                        </div>
+                        <div className="group relative flex items-center justify-between p-4 rounded-xl bg-white dark:bg-surface-dark shadow-sm border border-slate-100 dark:border-slate-800 active:scale-[0.99] transition-transform duration-100">
+                            <div className="flex items-start gap-3 flex-1 min-w-0">
+                                <div className="flex items-center justify-center rounded-full bg-amber-500/10 dark:bg-amber-500/20 shrink-0 size-10 mt-1">
+                                    <span className="material-symbols-outlined text-amber-600 dark:text-amber-400 text-[20px]">flight</span>
+                                </div>
+                                <div className="flex flex-col gap-0.5 min-w-0">
+                                    <p className="text-slate-900 dark:text-white text-base font-semibold line-clamp-2 leading-tight">Where is the nearest subway station?</p>
+                                    <p className="text-primary text-sm font-medium line-clamp-2 leading-snug">Ga tàu điện ngầm gần nhất ở đâu?</p>
+                                </div>
+                            </div>
+                            <button className="shrink-0 size-10 flex items-center justify-center rounded-full hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-400 hover:text-primary transition-colors ml-2">
+                                <span className="material-symbols-outlined text-[24px]">volume_up</span>
+                            </button>
+                        </div>
+                    </div>
+                     <div className="absolute bottom-24 right-5 z-20">
+                        <button className="flex items-center justify-center size-14 rounded-full bg-primary text-white shadow-xl shadow-primary/40 hover:brightness-110 active:scale-95 transition-all">
+                            <span className="material-symbols-outlined text-[32px]">add</span>
+                        </button>
+                    </div>
+                    <BottomNav />
+                 </div>
+             )
+        }
+
+        const SettingsPage = () => {
+            const navigate = useNavigate();
+            return (
+                <div className="relative flex h-full min-h-screen w-full flex-col overflow-x-hidden max-w-md mx-auto shadow-2xl bg-background-light dark:bg-background-dark">
+                    <div className="sticky top-0 z-50 flex items-center bg-surface-light dark:bg-background-dark p-4 pb-2 justify-between border-b border-gray-200 dark:border-gray-800">
+                        <button onClick={() => navigate(-1)} className="flex items-center justify-center p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                            <span className="material-symbols-outlined text-slate-900 dark:text-white text-[24px]">arrow_back</span>
+                        </button>
+                        <h2 className="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">Cài đặt</h2>
+                        <div className="w-10"></div>
+                    </div>
+                    <div className="flex-1 flex flex-col p-4 gap-6 pb-24">
+                         <div className="flex flex-col gap-4 p-4 rounded-xl bg-surface-light dark:bg-surface-dark shadow-sm border border-gray-100 dark:border-gray-700">
+                             <div className="flex items-center justify-between gap-4">
+                                <div className="flex items-center gap-4">
+                                    <div className="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-16 w-16 border-2 border-primary" style={{backgroundImage: 'url("https://lh3.googleusercontent.com/aida-public/AB6AXuDa-Lrf-ywksWBSqU6JxU7WvvNnmrIuJKasQkMqHFWtmfhdYhlv5mSjjx4g6gslYKgUeUn44NKBz9jkkvcpDX8xv7eJ0qrQszZgWu3hNmcp8pbATv9B7A9GHh4IBdWvSWP9LU2hqhPTruYyZeAXw7haOjC5fEnq9k-8uckrCG3CJ6asXw2NPB-QiBctJR0TA2p29b5IHMxSiEDteeiEX--Zy-CoxP1kSecpYGD_ghSkXWcVGhCkO5XldiMHoj8iguiDhrVZofpQYv4")'}}></div>
+                                    <div className="flex flex-col justify-center">
+                                        <p className="text-slate-900 dark:text-white text-lg font-bold leading-tight">Nguyễn Văn A</p>
+                                        <p className="text-slate-500 dark:text-slate-400 text-sm font-normal">nguyen.a@email.com</p>
+                                    </div>
+                                </div>
+                                <span className="px-3 py-1 rounded-full bg-gray-100 dark:bg-gray-700 text-xs font-semibold text-slate-600 dark:text-slate-300">Free</span>
+                             </div>
+                             <button onClick={() => navigate('/premium')} className="flex w-full cursor-pointer items-center justify-between overflow-hidden rounded-lg h-12 px-4 bg-gradient-to-r from-primary to-blue-500 text-white shadow-lg hover:shadow-primary/20 transition-all">
+                                <div className="flex items-center gap-2">
+                                    <span className="material-symbols-outlined text-[20px]">diamond</span>
+                                    <span className="text-sm font-bold truncate">Nâng cấp EasyTranslate Pro</span>
+                                </div>
+                                <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
+                            </button>
+                         </div>
+
+                         <div className="flex flex-col gap-2">
+                             <h3 className="text-slate-500 dark:text-slate-400 text-sm font-bold uppercase tracking-wider px-2">Dịch thuật</h3>
+                             <div className="flex flex-col rounded-xl bg-surface-light dark:bg-surface-dark shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
+                                 <div onClick={() => navigate('/offline-languages')} className="group flex items-center gap-4 p-4 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors border-b border-gray-100 dark:border-gray-700 last:border-0">
+                                    <div className="flex items-center justify-center rounded-lg bg-blue-100 dark:bg-blue-900/30 text-primary shrink-0 size-10">
+                                        <span className="material-symbols-outlined text-[24px]">download_for_offline</span>
+                                    </div>
+                                    <div className="flex-1 flex flex-col">
+                                        <p className="text-slate-900 dark:text-white text-base font-medium">Quản lý gói Offline</p>
+                                        <p className="text-slate-500 dark:text-slate-400 text-xs">3 ngôn ngữ đã tải</p>
+                                    </div>
+                                    <span className="material-symbols-outlined text-slate-400 dark:text-slate-500 text-[24px]">chevron_right</span>
+                                </div>
+                                <div onClick={() => navigate('/keyboard')} className="group flex items-center gap-4 p-4 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors border-b border-gray-100 dark:border-gray-700 last:border-0">
+                                    <div className="flex items-center justify-center rounded-lg bg-blue-100 dark:bg-blue-900/30 text-primary shrink-0 size-10">
+                                        <span className="material-symbols-outlined text-[24px]">keyboard</span>
+                                    </div>
+                                    <div className="flex-1">
+                                        <p className="text-slate-900 dark:text-white text-base font-medium">Translator Keyboard</p>
+                                    </div>
+                                    <span className="material-symbols-outlined text-slate-400 dark:text-slate-500 text-[24px]">chevron_right</span>
+                                </div>
+                             </div>
+                         </div>
+                         <div className="flex flex-col items-center gap-4 pb-8 pt-4">
+                            <button onClick={() => navigate('/login')} className="text-red-500 hover:text-red-600 dark:text-red-400 dark:hover:text-red-300 font-medium text-base py-2 px-4 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors w-full text-center">
+                                Đăng xuất
+                            </button>
+                        </div>
+                    </div>
+                    <BottomNav />
+                </div>
+            )
+        }
+
+        const OfflineLanguagesPage = () => {
+             const navigate = useNavigate();
+             return (
+                 <div className="relative flex h-full w-full flex-col max-w-md mx-auto bg-background-light dark:bg-background-dark overflow-x-hidden border-x border-gray-200 dark:border-gray-800 shadow-2xl min-h-screen">
+                    <div className="sticky top-0 z-10 flex items-center bg-background-light dark:bg-background-dark p-4 pb-2 justify-between border-b border-gray-200 dark:border-gray-800/50 backdrop-blur-md bg-opacity-90 dark:bg-opacity-90">
+                        <div onClick={() => navigate(-1)} className="flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors cursor-pointer text-gray-900 dark:text-white">
+                            <span className="material-symbols-outlined">arrow_back</span>
+                        </div>
+                        <h2 className="text-gray-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">Offline Languages</h2>
+                        <div className="size-10"></div>
+                    </div>
+                    <div className="flex-1 overflow-y-auto pb-8">
+                         <div className="flex flex-col">
+                            <h3 className="text-gray-900 dark:text-white text-base font-bold leading-tight tracking-tight px-6 pb-2 pt-4">On this device</h3>
+                            <div className="flex items-center justify-between px-4 py-3 hover:bg-gray-100 dark:hover:bg-white/5 transition-colors cursor-pointer group">
+                                <div className="flex items-center gap-4">
+                                    <div className="flex items-center justify-center size-12 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 text-sm font-bold border border-blue-200 dark:border-blue-800">EN</div>
+                                    <div className="flex flex-col">
+                                        <p className="text-gray-900 dark:text-white text-base font-semibold leading-tight">English (US)</p>
+                                        <div className="flex items-center gap-2">
+                                            <span className="text-gray-500 dark:text-gray-400 text-sm">English</span>
+                                            <span className="size-1 bg-gray-400 rounded-full"></span>
+                                            <span className="text-gray-400 dark:text-gray-500 text-xs">45 MB</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button className="flex items-center justify-center size-10 rounded-full text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors">
+                                    <span className="material-symbols-outlined">delete</span>
+                                </button>
+                            </div>
+                         </div>
+                    </div>
+                 </div>
+             )
+        }
+
+        const KeyboardPage = () => {
+             const navigate = useNavigate();
+             return (
+                 <div className="relative flex h-full w-full max-w-md mx-auto flex-col pb-10 bg-background-light dark:bg-background-dark text-slate-900 dark:text-white min-h-screen">
+                    <div className="sticky top-0 z-50 flex items-center bg-background-light dark:bg-background-dark/95 backdrop-blur-md p-4 border-b border-gray-200 dark:border-white/5">
+                        <button onClick={() => navigate(-1)} className="flex size-10 shrink-0 items-center justify-center rounded-full active:bg-gray-200 dark:active:bg-white/10 transition-colors">
+                            <span className="material-symbols-outlined text-[24px]">arrow_back</span>
+                        </button>
+                        <h2 className="text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center pr-10">Translator Keyboard</h2>
+                    </div>
+                     <div className="p-4 w-full">
+                        <div className="flex flex-col overflow-hidden rounded-2xl shadow-lg bg-white dark:bg-surface-dark border border-gray-100 dark:border-white/5">
+                            <div className="relative w-full h-40 bg-gray-200 dark:bg-gray-800">
+                                <div className="absolute inset-0 bg-cover bg-center opacity-80" style={{backgroundImage: 'url("https://lh3.googleusercontent.com/aida-public/AB6AXuBVSnCUH9YMrR6TcNaSIkpj57Huqk3vWxdyArLyeATeC6quAfCMGY-6zgOygSJnjlil4mhB_Olx0mwbCWIbCMyKvAi1Ls80KyRDvUzYIsA6aVGEqHTe6A9xgGWpngPXFSta0FAN315vHcqCty1iSbVafpYAt7a968vBoCZoh3MfKknI4fhPjslyVNvMZiBPbyYCKmhKtsJusIyqVpOOb1imnxPFmVvRVtKO-48d23kiCZETqKSINl7hkhA5Djm9aj1zbRCQrIzmswc")'}}></div>
+                                <div className="absolute inset-0 bg-gradient-to-t from-surface-dark to-transparent"></div>
+                                <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between">
+                                    <div className="flex items-center gap-2 bg-black/40 backdrop-blur-sm px-3 py-1.5 rounded-lg border border-white/10">
+                                        <span className="material-symbols-outlined text-yellow-400 text-[20px]">info</span>
+                                        <span className="text-white text-sm font-medium">Chưa kích hoạt</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div className="flex flex-col gap-3 p-5">
+                                <div>
+                                    <h3 className="text-lg font-bold leading-tight mb-1">Kích hoạt Bàn phím</h3>
+                                    <p className="text-gray-500 dark:text-gray-400 text-sm leading-relaxed">
+                                        Bàn phím chưa được bật trong cài đặt hệ thống. Hãy cấp quyền truy cập đầy đủ để sử dụng tính năng dịch.
+                                    </p>
+                                </div>
+                                <button className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl h-11 bg-primary text-white text-sm font-semibold hover:bg-primary/90 transition-all active:scale-[0.98]">
+                                    <span className="material-symbols-outlined text-[20px]">settings_applications</span>
+                                    <span>Đi tới Cài đặt</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                 </div>
+             )
+        }
+
+        const PremiumPage = () => {
+             const navigate = useNavigate();
+             return (
+                 <div className="relative flex h-full min-h-screen w-full flex-col bg-background-light dark:bg-background-dark overflow-x-hidden">
+                    <div className="sticky top-0 z-20 flex items-center bg-background-light dark:bg-background-dark p-4 pb-2 justify-between backdrop-blur-md bg-opacity-90 dark:bg-opacity-90">
+                        <div onClick={() => navigate(-1)} className="text-[#111418] dark:text-white flex size-12 shrink-0 items-center justify-start cursor-pointer hover:opacity-70 transition-opacity">
+                            <span className="material-symbols-outlined text-2xl">close</span>
+                        </div>
+                         <h2 className="text-[#111418] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">Premium</h2>
+                    </div>
+                    <div className="flex-1 flex flex-col items-center pb-32">
+                         <div className="w-full max-w-md px-4 mt-2 mb-6">
+                            <div className="relative w-full aspect-[2/1] rounded-2xl overflow-hidden shadow-2xl shadow-primary/20">
+                                <div className="absolute inset-0 bg-gradient-to-br from-primary/80 to-purple-600/80 mix-blend-multiply z-10"></div>
+                                <div className="w-full h-full bg-center bg-no-repeat bg-cover" style={{backgroundImage: 'url("https://lh3.googleusercontent.com/aida-public/AB6AXuDiXaxHhgKEraRl8dC_MOwBF_v7Sby8QWdmHKv3aLS092rvNPWIkEKF3vaegzteffq2FrbW3jv2MPgpRpLfthgs_Rl_X4IiwcRLnVci7w-ZSSLOQUdvDKQSojeoLAivpkfbymOl2ukBlCl_6WeaYsWYL5lpJ2Zd9CtSwO2xXVD9BkxCOCmnqVBWxY16Jk80MBVqFQzaqDRGc-ol4QLcCzEv7kxsGduYBwMiVgedhpa0dMdLFi_3G7CHioD11S9NUCYDHbTOTlhxZCU")'}}></div>
+                                <div className="absolute inset-0 z-20 flex items-center justify-center">
+                                    <div className="bg-white/10 backdrop-blur-sm p-4 rounded-full border border-white/20">
+                                        <span className="material-symbols-outlined text-white text-5xl">diamond</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div className="flex flex-col gap-3 px-6 text-center max-w-lg">
+                            <h1 className="text-[#111418] dark:text-white tracking-tight text-3xl font-extrabold leading-tight">Unlock EasyTranslate <span className="text-primary">Premium</span></h1>
+                        </div>
+                    </div>
+                     <div className="fixed bottom-0 left-0 right-0 p-4 bg-background-light dark:bg-background-dark/80 backdrop-blur-xl border-t border-[#e5e7eb] dark:border-[#324d67] z-30">
+                        <div className="max-w-xl mx-auto flex flex-col gap-3">
+                            <button className="w-full bg-primary hover:bg-blue-600 text-white font-bold text-lg py-4 rounded-xl shadow-lg shadow-blue-500/25 transition-all active:scale-[0.98]">
+                                Upgrade Now
+                            </button>
+                        </div>
+                    </div>
+                 </div>
+             )
+        }
+
+        const LoginPage = () => {
+            const navigate = useNavigate();
+             return (
+                 <div className="relative flex min-h-screen w-full flex-col overflow-x-hidden bg-background-light dark:bg-background-dark">
+                    <div className="@container">
+                        <div className="w-full relative h-[240px] overflow-hidden rounded-b-[2rem]">
+                            <div className="absolute inset-0 bg-center bg-no-repeat bg-cover" style={{backgroundImage: 'url("https://lh3.googleusercontent.com/aida-public/AB6AXuAHypvHycwv1uvvJIAEWlPe03cMfZt6lpV4_VPkkrC3HTyKQjq4GV6FDtXHY_zVGg_ExUvGKLvw8Ae6Ijhs-7QuzN8EgvUO2TMdF_tOSjQTbsnkJnFJrj24dH-qtPW-qjH2Sb4F3qsxOWAgpBdSpaMkKeQ_bIdohtKddOcWTOHmDVA4kQ0L5n-hCj6av6rPzCONaAsehCYST-xXpKRgoFUHDqCqg3rJi8oZYPfiFydYj8n24zFKRI7PXAGUjhUF-I5DOciGVVJdII8")'}}></div>
+                            <div className="absolute inset-0 bg-gradient-to-t from-background-light via-background-light/40 to-transparent dark:from-background-dark dark:via-background-dark/60 dark:to-transparent"></div>
+                            <div className="absolute inset-0 flex flex-col items-center justify-center pt-8">
+                                <div className="h-16 w-16 bg-primary rounded-2xl flex items-center justify-center shadow-lg shadow-primary/40 mb-3 transform rotate-3">
+                                    <span className="material-symbols-outlined text-white text-[32px]">translate</span>
+                                </div>
+                                <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white drop-shadow-md">EasyTranslate AI</h2>
+                            </div>
+                        </div>
+                    </div>
+                    <div className="flex-1 px-5 pt-2 pb-8 max-w-[480px] mx-auto w-full flex flex-col">
+                        <div className="text-center mb-8">
+                            <h1 className="text-[28px] font-bold leading-tight text-slate-900 dark:text-white">Chào mừng trở lại</h1>
+                            <p className="text-slate-500 dark:text-[#92adc9] text-sm mt-2">Đăng nhập để tiếp tục dịch thuật không giới hạn</p>
+                        </div>
+                         <button onClick={() => navigate('/')} className="mt-2 h-14 w-full rounded-xl bg-primary text-white text-base font-bold shadow-lg shadow-primary/25 hover:bg-blue-600 active:scale-[0.98] transition-all flex items-center justify-center gap-2" type="button">
+                            <span>Đăng nhập</span>
+                            <span className="material-symbols-outlined text-[20px]">arrow_forward</span>
+                        </button>
+                         <div className="mt-auto pt-8 text-center">
+                            <p className="text-slate-600 dark:text-[#92adc9] text-sm">
+                                Chưa có tài khoản? 
+                                <span onClick={() => navigate('/onboarding')} className="font-bold text-primary hover:text-blue-400 ml-1 cursor-pointer">Đăng ký ngay</span>
+                            </p>
+                        </div>
+                    </div>
+                 </div>
+             )
+        }
+
+        const OnboardingPage = () => {
+             const navigate = useNavigate();
+             return (
+                 <div className="relative flex h-screen w-full flex-col overflow-hidden max-w-md mx-auto shadow-2xl bg-background-light dark:bg-background-dark">
+                    <header className="flex w-full items-center justify-end px-6 pt-12 pb-4 z-20">
+                        <button onClick={() => navigate('/login')} className="group flex items-center justify-center rounded-full px-4 py-2 text-sm font-semibold text-gray-500 transition-colors hover:bg-gray-100 hover:text-primary dark:text-gray-400 dark:hover:bg-surface-dark dark:hover:text-primary">
+                            <span>Bỏ qua</span>
+                        </button>
+                    </header>
+                    <main className="flex flex-1 flex-col items-center justify-start px-6 pb-6 relative z-10">
+                        <div className="relative w-full aspect-[4/5] max-h-[50vh] flex items-center justify-center mb-8 mt-4 group">
+                             <div className="absolute inset-0 rounded-3xl bg-gradient-to-tr from-primary/20 to-purple-500/20 blur-2xl dark:from-primary/10 dark:to-purple-500/10 transition-all duration-700 group-hover:blur-3xl"></div>
+                             <div className="relative h-full w-full overflow-hidden rounded-3xl shadow-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-surface-dark">
+                                <div className="h-full w-full bg-cover bg-center transition-transform duration-700 hover:scale-105" style={{backgroundImage: 'url("https://lh3.googleusercontent.com/aida-public/AB6AXuCVyHt1kB9Mzf7b9Dele331Pb3LejQopIu1BAJkaLbSkM_WSrhT_xw0jUZ2cC04mDY1OM6a_dahb9jiURd9Zfx5wjP8_8XAr9MtdvimozM_JkLR1BK5OhhX-ACWOvf6UEKHns7nesvYGsrLwgtb37nZR8dWS8FHUgO0WGsIpZ0YnldgmqP2_qCB17_lYis1P4pgrz72mJ-7vfoI0vDh1yJ4057OzuMWmPr3VePhT1ZK3HRIGc7l6Wnup3h5P6bUHCg91L6dgPSdiuQ")'}}></div>
+                                <div className="absolute bottom-4 left-4 flex items-center gap-2 rounded-full bg-white/90 px-3 py-1.5 shadow-lg backdrop-blur-sm dark:bg-black/60 border border-white/20">
+                                    <span className="material-symbols-outlined text-[18px] text-primary">mic</span>
+                                    <span className="text-xs font-semibold text-gray-800 dark:text-gray-100">AI Voice Detect</span>
+                                </div>
+                             </div>
+                        </div>
+                         <div className="flex flex-col items-center text-center space-y-4 animate-fade-in-up">
+                            <h1 className="text-3xl font-bold leading-tight tracking-tight text-gray-900 dark:text-white md:text-4xl">
+                                Dịch Văn Bản <br/> <span className="text-primary">& Giọng Nói</span>
+                            </h1>
+                            <p className="max-w-[280px] text-base font-normal leading-relaxed text-gray-500 dark:text-gray-400">
+                                Chuyển đổi ngôn ngữ ngay lập tức chỉ với một cú chạm hoặc giọng nói của bạn.
+                            </p>
+                        </div>
+                    </main>
+                    <footer className="w-full px-6 pb-10 pt-4 z-20 bg-background-light dark:bg-background-dark">
+                         <div className="flex flex-col gap-8">
+                             <div className="flex w-full flex-row items-center justify-center gap-2">
+                                <div className="h-2 w-8 rounded-full bg-primary transition-all duration-300"></div>
+                                <div className="h-2 w-2 rounded-full bg-gray-300 dark:bg-gray-700 transition-all duration-300"></div>
+                                <div className="h-2 w-2 rounded-full bg-gray-300 dark:bg-gray-700 transition-all duration-300"></div>
+                             </div>
+                             <button onClick={() => navigate('/login')} className="relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-2xl bg-primary px-6 py-4 text-white shadow-glow transition-all duration-300 hover:bg-blue-600 hover:shadow-lg hover:scale-[1.02] active:scale-[0.98]">
+                                <span className="text-base font-bold tracking-wide">Tiếp tục</span>
+                                <span className="material-symbols-outlined text-[20px]">arrow_forward</span>
+                            </button>
+                         </div>
+                    </footer>
+                 </div>
+             )
+        }
+
+        // --- App Main Component ---
+
+        const App = () => {
+            return (
+                <MemoryRouter>
+                    <Routes>
+                        <Route path="/" element={<HomePage />} />
+                        <Route path="/text-translate" element={<TextTranslatePage />} />
+                        <Route path="/voice" element={<VoiceTranslatePage />} />
+                        <Route path="/camera" element={<CameraTranslatePage />} />
+                        <Route path="/history" element={<HistoryPage />} />
+                        <Route path="/phrasebook" element={<PhrasebookPage />} />
+                        <Route path="/settings" element={<SettingsPage />} />
+                        <Route path="/ar-camera" element={<ARCameraPage />} />
+                        <Route path="/offline-languages" element={<OfflineLanguagesPage />} />
+                        <Route path="/onboarding" element={<OnboardingPage />} />
+                        <Route path="/login" element={<LoginPage />} />
+                        <Route path="/keyboard" element={<KeyboardPage />} />
+                        <Route path="/premium" element={<PremiumPage />} />
+                    </Routes>
+                </MemoryRouter>
+            );
+        };
+
+        const root = createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>

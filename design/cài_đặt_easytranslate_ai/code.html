@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EasyTranslate AI - Settings</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#111a22", // Matches the provided component bg
+                        "surface-dark": "#1d2933", // Slightly lighter for cards in dark mode
+                        "surface-light": "#ffffff", // White cards for light mode
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar hiding for cleaner mobile look */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white antialiased transition-colors duration-200">
+<!-- Main Container -->
+<div class="relative flex h-full min-h-screen w-full flex-col overflow-x-hidden max-w-md mx-auto shadow-2xl bg-background-light dark:bg-background-dark">
+<!-- Top AppBar -->
+<div class="sticky top-0 z-50 flex items-center bg-surface-light dark:bg-background-dark p-4 pb-2 justify-between border-b border-gray-200 dark:border-gray-800">
+<button class="flex items-center justify-center p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+<span class="material-symbols-outlined text-slate-900 dark:text-white text-[24px]">arrow_back</span>
+</button>
+<h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">Cài đặt</h2>
+<div class="w-10"></div> <!-- Spacer to balance back button -->
+</div>
+<!-- Scrollable Content -->
+<div class="flex-1 flex flex-col p-4 gap-6">
+<!-- Profile Header -->
+<div class="flex flex-col gap-4 p-4 rounded-xl bg-surface-light dark:bg-surface-dark shadow-sm border border-gray-100 dark:border-gray-700">
+<div class="flex items-center justify-between gap-4">
+<div class="flex items-center gap-4">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-16 w-16 border-2 border-primary" data-alt="User avatar showing a smiling young man" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDa-Lrf-ywksWBSqU6JxU7WvvNnmrIuJKasQkMqHFWtmfhdYhlv5mSjjx4g6gslYKgUeUn44NKBz9jkkvcpDX8xv7eJ0qrQszZgWu3hNmcp8pbATv9B7A9GHh4IBdWvSWP9LU2hqhPTruYyZeAXw7haOjC5fEnq9k-8uckrCG3CJ6asXw2NPB-QiBctJR0TA2p29b5IHMxSiEDteeiEX--Zy-CoxP1kSecpYGD_ghSkXWcVGhCkO5XldiMHoj8iguiDhrVZofpQYv4");'>
+</div>
+<div class="flex flex-col justify-center">
+<p class="text-slate-900 dark:text-white text-lg font-bold leading-tight">Nguyễn Văn A</p>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-normal">nguyen.a@email.com</p>
+</div>
+</div>
+<span class="px-3 py-1 rounded-full bg-gray-100 dark:bg-gray-700 text-xs font-semibold text-slate-600 dark:text-slate-300">Free</span>
+</div>
+<button class="flex w-full cursor-pointer items-center justify-between overflow-hidden rounded-lg h-12 px-4 bg-gradient-to-r from-primary to-blue-500 text-white shadow-lg hover:shadow-primary/20 transition-all">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">diamond</span>
+<span class="text-sm font-bold truncate">Nâng cấp EasyTranslate Pro</span>
+</div>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+<!-- Section: Dịch thuật -->
+<div class="flex flex-col gap-2">
+<h3 class="text-slate-500 dark:text-slate-400 text-sm font-bold uppercase tracking-wider px-2">Dịch thuật</h3>
+<div class="flex flex-col rounded-xl bg-surface-light dark:bg-surface-dark shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
+<!-- Item 1 -->
+<div class="group flex items-center gap-4 p-4 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors border-b border-gray-100 dark:border-gray-700 last:border-0">
+<div class="flex items-center justify-center rounded-lg bg-blue-100 dark:bg-blue-900/30 text-primary shrink-0 size-10">
+<span class="material-symbols-outlined text-[24px]">download_for_offline</span>
+</div>
+<div class="flex-1 flex flex-col">
+<p class="text-slate-900 dark:text-white text-base font-medium">Quản lý gói Offline</p>
+<p class="text-slate-500 dark:text-slate-400 text-xs">3 ngôn ngữ đã tải</p>
+</div>
+<span class="material-symbols-outlined text-slate-400 dark:text-slate-500 text-[24px]">chevron_right</span>
+</div>
+<!-- Item 2 -->
+<div class="group flex items-center gap-4 p-4 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors border-b border-gray-100 dark:border-gray-700 last:border-0">
+<div class="flex items-center justify-center rounded-lg bg-blue-100 dark:bg-blue-900/30 text-primary shrink-0 size-10">
+<span class="material-symbols-outlined text-[24px]">record_voice_over</span>
+</div>
+<div class="flex-1">
+<p class="text-slate-900 dark:text-white text-base font-medium">Giọng đọc</p>
+</div>
+<div class="flex items-center gap-2 text-slate-500 dark:text-slate-400 text-sm">
+<span>Mặc định</span>
+<span class="material-symbols-outlined text-[24px]">chevron_right</span>
+</div>
+</div>
+<!-- Item 3: Toggle -->
+<div class="flex items-center gap-4 p-4 border-b border-gray-100 dark:border-gray-700 last:border-0">
+<div class="flex items-center justify-center rounded-lg bg-blue-100 dark:bg-blue-900/30 text-primary shrink-0 size-10">
+<span class="material-symbols-outlined text-[24px]">volume_up</span>
+</div>
+<p class="text-slate-900 dark:text-white text-base font-medium flex-1">Tự động phát âm</p>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-primary"></div>
+</label>
+</div>
+<!-- Item 4: Toggle -->
+<div class="flex items-center gap-4 p-4 border-b border-gray-100 dark:border-gray-700 last:border-0">
+<div class="flex items-center justify-center rounded-lg bg-blue-100 dark:bg-blue-900/30 text-primary shrink-0 size-10">
+<span class="material-symbols-outlined text-[24px]">subtitles</span>
+</div>
+<p class="text-slate-900 dark:text-white text-base font-medium flex-1">Hiển thị Subtitle Overlay</p>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+</div>
+<!-- Section: Cài đặt chung -->
+<div class="flex flex-col gap-2">
+<h3 class="text-slate-500 dark:text-slate-400 text-sm font-bold uppercase tracking-wider px-2">Cài đặt chung</h3>
+<div class="flex flex-col rounded-xl bg-surface-light dark:bg-surface-dark shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
+<!-- Item 1 -->
+<div class="group flex items-center gap-4 p-4 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors border-b border-gray-100 dark:border-gray-700 last:border-0">
+<div class="flex items-center justify-center rounded-lg bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 shrink-0 size-10">
+<span class="material-symbols-outlined text-[24px]">notifications</span>
+</div>
+<p class="text-slate-900 dark:text-white text-base font-medium flex-1">Thông báo</p>
+<span class="material-symbols-outlined text-slate-400 dark:text-slate-500 text-[24px]">chevron_right</span>
+</div>
+<!-- Item 2 -->
+<div class="group flex items-center gap-4 p-4 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors border-b border-gray-100 dark:border-gray-700 last:border-0">
+<div class="flex items-center justify-center rounded-lg bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 shrink-0 size-10">
+<span class="material-symbols-outlined text-[24px]">dark_mode</span>
+</div>
+<div class="flex-1">
+<p class="text-slate-900 dark:text-white text-base font-medium">Giao diện</p>
+</div>
+<div class="flex items-center gap-2 text-slate-500 dark:text-slate-400 text-sm">
+<span>Hệ thống</span>
+<span class="material-symbols-outlined text-[24px]">chevron_right</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Section: Hỗ trợ -->
+<div class="flex flex-col gap-2">
+<h3 class="text-slate-500 dark:text-slate-400 text-sm font-bold uppercase tracking-wider px-2">Hỗ trợ &amp; Thông tin</h3>
+<div class="flex flex-col rounded-xl bg-surface-light dark:bg-surface-dark shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
+<!-- Item 1 -->
+<div class="group flex items-center gap-4 p-4 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors border-b border-gray-100 dark:border-gray-700 last:border-0">
+<div class="flex items-center justify-center rounded-lg bg-teal-100 dark:bg-teal-900/30 text-teal-600 dark:text-teal-400 shrink-0 size-10">
+<span class="material-symbols-outlined text-[24px]">help</span>
+</div>
+<p class="text-slate-900 dark:text-white text-base font-medium flex-1">Trợ giúp &amp; Phản hồi</p>
+<span class="material-symbols-outlined text-slate-400 dark:text-slate-500 text-[24px]">chevron_right</span>
+</div>
+<!-- Item 2 -->
+<div class="group flex items-center gap-4 p-4 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors border-b border-gray-100 dark:border-gray-700 last:border-0">
+<div class="flex items-center justify-center rounded-lg bg-teal-100 dark:bg-teal-900/30 text-teal-600 dark:text-teal-400 shrink-0 size-10">
+<span class="material-symbols-outlined text-[24px]">verified_user</span>
+</div>
+<p class="text-slate-900 dark:text-white text-base font-medium flex-1">Chính sách bảo mật</p>
+<span class="material-symbols-outlined text-slate-400 dark:text-slate-500 text-[24px]">chevron_right</span>
+</div>
+</div>
+</div>
+<!-- Version Info & Sign Out -->
+<div class="flex flex-col items-center gap-4 pb-8 pt-4">
+<button class="text-red-500 hover:text-red-600 dark:text-red-400 dark:hover:text-red-300 font-medium text-base py-2 px-4 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors w-full text-center">
+                    Đăng xuất
+                </button>
+<p class="text-slate-400 dark:text-slate-600 text-xs">Phiên bản 2.4.0 (Build 2023)</p>
+</div>
+</div>
+</div>
+</body></html>

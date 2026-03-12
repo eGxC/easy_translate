@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EasyTranslate AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                        "surface-dark": "#1e293b",
+                        "surface-light": "#ffffff",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white antialiased selection:bg-primary selection:text-white">
+<div class="relative flex min-h-screen w-full flex-col overflow-hidden pb-20">
+<!-- Header -->
+<header class="flex items-center justify-between px-5 py-4 bg-background-light dark:bg-background-dark z-20">
+<h2 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">EasyTranslate AI</h2>
+<button class="flex items-center justify-center w-10 h-10 rounded-full text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined" style="font-size: 24px;">history</span>
+</button>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col px-5 gap-6">
+<!-- Translation Card (Input Area) -->
+<div class="flex flex-col w-full shadow-lg rounded-2xl overflow-hidden bg-surface-light dark:bg-surface-dark border border-slate-200 dark:border-slate-800">
+<!-- Language Selector Bar -->
+<div class="flex items-center justify-between p-2 border-b border-slate-100 dark:border-slate-700/50 bg-slate-50 dark:bg-[#16202c]">
+<button class="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg text-primary font-semibold hover:bg-white dark:hover:bg-surface-dark transition-colors">
+                        English
+                    </button>
+<button class="flex shrink-0 items-center justify-center w-10 h-10 rounded-full text-slate-400 hover:text-primary hover:bg-white dark:hover:bg-surface-dark transition-colors">
+<span class="material-symbols-outlined" style="font-size: 20px;">swap_horiz</span>
+</button>
+<button class="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg text-slate-700 dark:text-slate-300 font-semibold hover:bg-white dark:hover:bg-surface-dark transition-colors">
+                        Vietnamese
+                    </button>
+</div>
+<!-- Text Input -->
+<div class="relative w-full">
+<textarea class="w-full min-h-[320px] resize-none bg-transparent p-5 text-lg placeholder:text-slate-400 dark:placeholder:text-slate-500 border-none focus:ring-0 text-slate-900 dark:text-white leading-relaxed" placeholder="Enter text to translate..."></textarea>
+<!-- Quick Actions inside Text Area -->
+<div class="flex items-center justify-between px-4 pb-4">
+<button class="text-slate-400 hover:text-primary transition-colors p-2">
+<span class="material-symbols-outlined" style="font-size: 24px;">content_paste</span>
+</button>
+<button class="bg-primary hover:bg-blue-600 text-white px-6 py-2 rounded-full font-medium shadow-md shadow-blue-500/20 transition-all active:scale-95 flex items-center gap-2">
+<span>Translate</span>
+<span class="material-symbols-outlined" style="font-size: 20px;">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Features Grid -->
+<div>
+<h3 class="text-sm font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-3 px-1">Translation Modes</h3>
+<div class="grid grid-cols-2 gap-3">
+<!-- Voice Mode -->
+<div class="group relative flex flex-col items-start justify-end p-5 h-36 rounded-2xl overflow-hidden cursor-pointer shadow-sm hover:shadow-md transition-all active:scale-95">
+<div class="absolute inset-0 bg-gradient-to-br from-blue-500 to-blue-700 opacity-90 transition-opacity"></div>
+<!-- Decorative Abstract Background -->
+<div class="absolute inset-0 bg-cover bg-center mix-blend-overlay opacity-40" data-alt="Abstract blue fluid sound waves pattern" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuARiUKqAr3U34lPrmd-OQYIjki4NmuCi2iCwWRd5JwPc8xVww8ETUBTvnAWdEXMQOO9kcMI2ZNX0vZpfQXKlCqI-WJX_wJy-kjexunxil-BRFbBPSCe5RgNBX3cwoelPAFg6AViag1PYYTFQHk7EldlNzW16D_z8GaB7o2kgG2UIpEchDSA_j3xRJ00IKkIuP3Xg7HtSbJnHcxt2UY2QN0coqHTmENEWC_2NQwGVc0UjjC3tIFFFIRywxhL7O0HsCqPmFj80TcqgbY');"></div>
+<div class="relative z-10 flex flex-col gap-2">
+<div class="bg-white/20 w-10 h-10 rounded-full flex items-center justify-center backdrop-blur-sm">
+<span class="material-symbols-outlined text-white" style="font-size: 24px;">mic</span>
+</div>
+<p class="text-white font-bold text-lg leading-tight">Voice</p>
+</div>
+</div>
+<!-- Camera Mode -->
+<div class="group relative flex flex-col items-start justify-end p-5 h-36 rounded-2xl overflow-hidden cursor-pointer shadow-sm hover:shadow-md transition-all active:scale-95">
+<div class="absolute inset-0 bg-gradient-to-br from-indigo-500 to-purple-600 opacity-90"></div>
+<div class="absolute inset-0 bg-cover bg-center mix-blend-overlay opacity-40" data-alt="Abstract geometric futuristic purple grid" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBNVBMxgCbcvhX2O9kWeBHRfMCJie5FUh8EX4Klx_ZMRRHcPImKkFs_DRtix-7rXx__rq4kGYtreQen9PYGos08UDh0aWzbnGRw-TOT6r7AylexlsM4SXf344MfPgBOY8Q49BGgNHEWAcIo4y91qc2a_zB0YpX8pnsJ_dpJLefpv8l1QvWR9g4WzGV8NkcYG9x3dVmZ3mcxjfKHj7jqi3Nxw-yjpmsWnotOkC81jPDRXHu3XeDJRJUKsXTZe5mI2q3cnjfeWeGbn64');"></div>
+<div class="relative z-10 flex flex-col gap-2">
+<div class="bg-white/20 w-10 h-10 rounded-full flex items-center justify-center backdrop-blur-sm">
+<span class="material-symbols-outlined text-white" style="font-size: 24px;">photo_camera</span>
+</div>
+<p class="text-white font-bold text-lg leading-tight">Camera</p>
+</div>
+</div>
+<!-- Conversation Mode -->
+<div class="group relative flex flex-col items-start justify-end p-5 h-36 rounded-2xl overflow-hidden cursor-pointer shadow-sm hover:shadow-md transition-all active:scale-95">
+<div class="absolute inset-0 bg-gradient-to-br from-emerald-500 to-teal-700 opacity-90"></div>
+<div class="absolute inset-0 bg-cover bg-center mix-blend-overlay opacity-40" data-alt="Abstract flowing green digital network lines" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDDaMNReL-yXL_t8_az3aHD-7lA9sNijNhUaNPidJW4u2vuaf6VE0JFrblY26hXp-ufMsPmajIBEC6r3Y92Liku9RU8Z_054wuMMoQv2kzxUSZX61AWyXDbl3L7oGJ_4A9CYhN_QlTe2vDbQ8Lzn6SmNVLrIFucqwNqwTmQpDHeKefvnfDMWeaxQrliqeC9cLWOp4NY_Php3jazpKPRmcJ1_QvdWYehZRMoOg3XVAJpVahKus8NCBlFytno73b-nZaPuHXx88ZhXH0');"></div>
+<div class="relative z-10 flex flex-col gap-2">
+<div class="bg-white/20 w-10 h-10 rounded-full flex items-center justify-center backdrop-blur-sm">
+<span class="material-symbols-outlined text-white" style="font-size: 24px;">forum</span>
+</div>
+<p class="text-white font-bold text-lg leading-tight">Conversation</p>
+</div>
+</div>
+<!-- Subtitle Overlay Mode -->
+<div class="group relative flex flex-col items-start justify-end p-5 h-36 rounded-2xl overflow-hidden cursor-pointer shadow-sm hover:shadow-md transition-all active:scale-95">
+<div class="absolute inset-0 bg-gradient-to-br from-orange-500 to-red-600 opacity-90"></div>
+<div class="absolute inset-0 bg-cover bg-center mix-blend-overlay opacity-40" data-alt="Abstract warm orange light bokeh overlay" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCsQJqy4VJzCHCsQ9Em5KTMDIJiWKPWNo1lSVlwaGz4MoUA17WFmo-7jCMMX9qMqW4Zjg9axSH22vR4x5cr3W6oPTPPNAxwtcGa20RT966mu7avRcqd1NzJnvGYwHm-fsHYk2Gg7tkZMrgj97sHakBFdl_eoI1xmqrIQUunZEJe9jtIQtp53KUwzXnz2gVLkOjcSdOHF2jIvTBrrngyYFbBaXVFdFNOuoJlWY9C4mXpxIMn7PBaiZ1wzIT_6V6H_9HDr5YVoByABbg');"></div>
+<div class="relative z-10 flex flex-col gap-2">
+<div class="bg-white/20 w-10 h-10 rounded-full flex items-center justify-center backdrop-blur-sm">
+<span class="material-symbols-outlined text-white" style="font-size: 24px;">subtitles</span>
+</div>
+<p class="text-white font-bold text-lg leading-tight">Subtitle</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation -->
+<nav class="fixed bottom-0 left-0 w-full bg-surface-light dark:bg-[#16202c] border-t border-slate-200 dark:border-slate-800 pb-safe pt-2 px-6 z-30">
+<div class="flex justify-between items-center pb-4">
+<a class="flex flex-col items-center gap-1 min-w-[64px] group" href="#">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="text-[10px] font-medium text-primary">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 min-w-[64px] group" href="#">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-200 transition-colors">star</span>
+<span class="text-[10px] font-medium text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-200">Saved</span>
+</a>
+<a class="flex flex-col items-center gap-1 min-w-[64px] group" href="#">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-200 transition-colors">schedule</span>
+<span class="text-[10px] font-medium text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-200">History</span>
+</a>
+<a class="flex flex-col items-center gap-1 min-w-[64px] group" href="#">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-200 transition-colors">settings</span>
+<span class="text-[10px] font-medium text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-200">Settings</span>
+</a>
+</div>
+</nav>
+</div>
+</body></html>

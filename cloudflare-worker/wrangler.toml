@@ -1,0 +1,39 @@
+# Cloudflare Worker Configuration for Easy Translate AI
+name = "easy-translate-ai"
+main = "src/index.ts"
+compatibility_date = "2024-01-01"
+
+# Workers AI Binding - Required for AI translation
+[ai]
+binding = "AI"
+
+# R2 Bucket for storing offline translation models
+# Create bucket first: wrangler r2 bucket create easytranslate-models
+[[r2_buckets]]
+binding = "MODELS_BUCKET"
+bucket_name = "easytranslate-models"
+
+# KV Namespace for caching translations (optional but recommended)
+# Create: wrangler kv:namespace create TRANSLATION_CACHE
+# Then uncomment and add the ID:
+# [[kv_namespaces]]
+# binding = "TRANSLATION_CACHE"
+# id = "your-kv-namespace-id"
+
+# Environment Variables
+[vars]
+RATE_LIMIT_PER_MINUTE = "60"
+CORS_ORIGINS = "*"
+
+# Secrets (set via: wrangler secret put API_KEY)
+# API_KEY - Optional client authentication key
+
+# Development settings
+[dev]
+port = 8787
+local_protocol = "http"
+
+# Production environment
+[env.production]
+name = "easy-translate-ai-prod"
+vars = { RATE_LIMIT_PER_MINUTE = "120" }
